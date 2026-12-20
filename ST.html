@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skate Tracker</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation Menu -->
+    <div id="navigationWrapper" style="display:flex; justify-content:flex-start; margin-bottom:25px; position:relative; z-index:100;">
+
+        <div id="navigationInner" style="display:flex; flex-direction:column; align-items:flex-start; width:100%;">
+
+            <button onclick="toggleMenu()" id="menuButton"
+                style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; border-radius:10px; cursor:pointer; font-size:15px; font-weight:normal;">
+                ☰ Pages
+            </button>
+
+            <div id="navigationMenu"
+                style="display:none; width:250px; max-width:calc(100vw - 60px); box-sizing:border-box; background:#1b242d; border:1px solid #394650; border-radius:16px; padding:8px; margin-top:8px; direction:ltr; text-align:left;">
+
+                <a href="index.html" class="navLink" data-page="home"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Home</span>
+                </a>
+
+                <a href="ST.html" class="navLink" data-page="skateHome"
+                    style="display:block; color:#00e5ff; background:#293640; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:bold; text-align:left;">
+                    <span>Skate - Home</span>
+                </a>
+
+                <a href="MT.html" class="navLink" data-page="skills"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>My Skills - Skate</span>
+                </a>
+
+                <a href="C.html" class="navLink" data-page="challenges"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Challenges - Skate</span>
+                </a>
+
+                <a href="SE.html" class="navLink" data-page="sessions"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Sessions - Skate</span>
+                </a>
+
+                <a href="SP.html" class="navLink" data-page="speed"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Speed - Skate</span>
+                </a>
+
+                <a href="STA.html" class="navLink" data-page="statistics"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Statistics - Skate</span>
+                </a>
+
+                <a href="CA.html" class="navLink" data-page="calisthenics"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Home - Calisthenics</span>
+                </a>
+
+                <a href="E.html" class="navLink" data-page="exercises"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>Exercise Library - Calisthenics</span>
+                </a>
+
+                <a href="ME.html" class="navLink" data-page="myExercises"
+                    style="display:block; color:white; background:transparent; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:normal; text-align:left;">
+                    <span>My Exercises - Calisthenics</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦العربية
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:35px;">
+        <h1 id="pageTitle" style="color:#00e5ff; font-size:32px; margin-bottom:8px;">
+            SKATE TRACKER 🛼
+        </h1>
+
+        <p id="subtitle" style="color:#9baab5; font-size:17px;">
+            Track your progress in skating
+        </p>
+    </header>
+
+    <!-- Add New Trick -->
+    <section style="background:#1b242d; padding:20px; border-radius:25px; margin-bottom:25px;">
+
+        <h2 id="addTitle" style="margin-top:0; margin-bottom:25px;">
+            Add a New Trick
+        </h2>
+
+        <select id="trickName"
+            style="width:100%; padding:16px; border-radius:12px; border:none; font-size:15px; margin-bottom:15px; background:#eee; color:#101418;">
+        </select>
+
+        <select id="level"
+            style="width:100%; padding:16px; border-radius:12px; border:none; font-size:15px; margin-bottom:20px; background:#eee; color:#101418;">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Mastered">Mastered</option>
+        </select>
+
+        <button onclick="addTrick()" id="addTrickButton"
+            style="width:100%; background:#00e5ff; color:#101418; border:none; padding:17px; border-radius:12px; font-weight:bold; font-size:16px; cursor:pointer;">
+            + Add Trick
+        </button>
+
+        <p id="addMessage" style="font-size:13px; text-align:center; margin-bottom:0;"></p>
+
+    </section>
+
+    <!-- Manage Trick Options -->
+    <section style="background:#1b242d; padding:20px; border-radius:25px; margin-bottom:25px;">
+
+        <h2 id="manageTitle" style="margin-top:0; margin-bottom:25px;">
+            ⚙️ Manage Trick Options
+        </h2>
+
+        <p id="manageDescription" style="color:#9baab5; margin-bottom:18px;">
+            Add or remove tricks from the selection list.
+        </p>
+
+        <input id="newOption" type="text"
+            placeholder="Enter a new trick name..."
+            style="width:100%; box-sizing:border-box; padding:16px; border-radius:12px; border:none; font-size:15px; margin-bottom:15px; background:#eee; color:#101418;">
+
+        <button onclick="addOption()" id="addOptionButton"
+            style="width:100%; background:#00e5ff; color:#101418; border:none; padding:15px; border-radius:12px; font-weight:bold; font-size:15px; cursor:pointer; margin-bottom:20px;">
+            + Add New Option
+        </button>
+
+        <select id="removeOptionSelect"
+            style="width:100%; padding:16px; border-radius:12px; border:none; font-size:15px; margin-bottom:15px; background:#eee; color:#101418;">
+        </select>
+
+        <button onclick="removeOption()" id="removeOptionButton"
+            style="width:100%; background:#00e5ff; color:#101418; border:none; padding:15px; border-radius:12px; font-weight:bold; font-size:15px; cursor:pointer;">
+            Remove Option
+        </button>
+
+        <p id="optionMessage" style="font-size:13px; text-align:center; margin-bottom:0;"></p>
+
+    </section>
+
+    <!-- Find a Trick -->
+    <section style="background:#1b242d; padding:20px; border-radius:25px; margin-bottom:25px;">
+
+        <h2 id="findTitle" style="margin-top:0; margin-bottom:20px;">
+            🔍 Find a Trick
+        </h2>
+
+        <input id="search" type="text"
+            oninput="renderTricks()"
+            placeholder="Search for a trick..."
+            style="width:100%; box-sizing:border-box; padding:15px; border-radius:12px; border:none; font-size:15px; margin-bottom:15px; background:#eee; color:#101418;">
+
+        <select id="filter" onchange="renderTricks()"
+            style="width:100%; padding:15px; border-radius:12px; border:none; font-size:15px; background:#eee; color:#101418;">
+
+            <option value="All">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Mastered">Mastered</option>
+
+        </select>
+
+    </section>
+
+    <!-- My Tricks -->
+    <section style="background:#1b242d; padding:20px; border-radius:25px; margin-bottom:25px;">
+
+        <h2 id="myTricksTitle" style="margin-top:0; margin-bottom:20px;">
+            🛼 My Tricks
+        </h2>
+
+        <div id="trickList"></div>
+
+        <p id="emptyMessage" style="display:none; color:#9baab5; text-align:center;">
+            No tricks found.
+        </p>
+
+    </section>
+
+    <!-- Details Modal -->
+    <div id="detailsModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; padding:15px; z-index:200; overflow-y:auto;">
+
+        <div style="background:#1b242d; padding:22px; border-radius:15px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; box-sizing:border-box;">
+
+            <h2 id="detailsTitle" style="color:#00e5ff; margin-top:0;">
+                Trick Details
+            </h2>
+
+            <label id="descriptionLabel" style="display:block; margin-bottom:7px;">
+                Description
+            </label>
+
+            <textarea id="descriptionInput" rows="3"
+                style="width:100%; box-sizing:border-box; padding:12px; border-radius:9px; border:none; margin-bottom:15px; background:#eee; color:#101418; font-size:14px;"></textarea>
+
+            <label id="notesLabel" style="display:block; margin-bottom:7px;">
+                Notes
+            </label>
+
+            <textarea id="notesInput" rows="3"
+                style="width:100%; box-sizing:border-box; padding:12px; border-radius:9px; border:none; margin-bottom:15px; background:#eee; color:#101418; font-size:14px;"></textarea>
+
+            <label id="difficultyLabel" style="display:block; margin-bottom:7px;">
+                Difficulty (1-5)
+            </label>
+
+            <select id="difficultyInput"
+                style="width:100%; box-sizing:border-box; padding:12px; border-radius:9px; border:none; margin-bottom:15px; background:#eee; color:#101418; font-size:14px;">
+
+                <option value="1">1 - Very Easy</option>
+                <option value="2">2 - Easy</option>
+                <option value="3">3 - Medium</option>
+                <option value="4">4 - Hard</option>
+                <option value="5">5 - Very Hard</option>
+
+            </select>
+
+            <label id="dateLearnedLabel" style="display:block; margin-bottom:7px;">
+                Date Learned
+            </label>
+
+            <input id="dateLearnedInput" type="date"
+                style="width:100%; box-sizing:border-box; padding:12px; border-radius:9px; border:none; margin-bottom:15px; background:#eee; color:#101418; font-size:14px;">
+
+            <label style="display:flex; align-items:center; gap:10px; margin-bottom:20px; cursor:pointer;">
+                <input id="favoriteInput" type="checkbox" style="width:18px; height:18px;">
+                <span id="favoriteLabel">Add to Favorites ⭐</span>
+            </label>
+
+            <button onclick="saveDetails()" id="saveDetailsButton"
+                style="width:100%; background:#00e5ff; color:#101418; border:none; padding:13px; border-radius:9px; font-weight:bold; cursor:pointer; margin-bottom:10px;">
+                Save Details
+            </button>
+
+            <button onclick="closeDetails()" id="closeDetailsButton"
+                style="width:100%; background:#394650; color:white; border:none; padding:13px; border-radius:9px; cursor:pointer;">
+                Close
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div id="deleteModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; padding:20px; z-index:300;">
+
+        <div style="background:#1b242d; padding:22px; border-radius:15px; width:100%; max-width:350px; text-align:center;">
+
+            <h2 id="deleteTitle" style="color:#00e5ff;">
+                Delete Trick?
+            </h2>
+
+            <p id="deleteText" style="color:#9baab5;">
+                Are you sure you want to delete this trick?
+            </p>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+
+                <button onclick="closeDeleteModal()" id="cancelDeleteButton"
+                    style="flex:1; background:#394650; color:white; border:none; padding:12px; border-radius:9px; cursor:pointer;">
+                    Cancel
+                </button>
+
+                <button onclick="confirmDelete()" id="confirmDeleteButton"
+                    style="flex:1; background:#00e5ff; color:#101418; border:none; padding:12px; border-radius:9px; font-weight:bold; cursor:pointer;">
+                    Delete
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // =====================================
+        // LANGUAGE
+        // =====================================
+
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        const translations = {
+
+            en: {
+                menu:"☰ Pages",
+                languageButton:"🇸🇦العربية",
+
+                home:"Home",
+                skateHome:"Skate - Home",
+                skills:"My Skills - Skate",
+                challenges:"Challenges - Skate",
+                sessions:"Sessions - Skate",
+                speed:"Speed - Skate",
+                statistics:"Statistics - Skate",
+                calisthenics:"Calisthenics - Home",
+                exercises:"Exercise Library - Calisthenics",
+                myExercises:"My Exercises - Calisthenics",
+
+                title:"SKATE TRACKER 🛼",
+                subtitle:"Track your progress in skating",
+
+                addTitle:"Add a New Trick",
+                chooseTrick:"Choose a trick",
+                addTrick:"+ Add Trick",
+
+                beginner:"Beginner",
+                intermediate:"Intermediate",
+                advanced:"Advanced",
+                mastered:"Mastered",
+
+                manageTitle:"⚙️ Manage Trick Options",
+                manageDescription:"Add or remove tricks from the selection list.",
+                newOptionPlaceholder:"Enter a new trick name...",
+                addOption:"+ Add New Option",
+                removeOption:"Remove Option",
+                chooseRemove:"Choose an option to remove",
+
+                findTitle:"🔍 Find a Trick",
+                searchPlaceholder:"Search for a trick...",
+                allLevels:"All Levels",
+
+                myTricks:"🛼 My Tricks",
+                noTricks:"No tricks found.",
+
+                details:"Trick Details",
+                description:"Description",
+                descriptionPlaceholder:"Describe your trick...",
+                notes:"Notes",
+                notesPlaceholder:"Write your notes...",
+                difficulty:"Difficulty (1-5)",
+                dateLearned:"Date Learned",
+                favorite:"Add to Favorites ⭐",
+                saveDetails:"Save Details",
+                close:"Close",
+
+                veryEasy:"Very Easy",
+                easy:"Easy",
+                medium:"Medium",
+                hard:"Hard",
+                veryHard:"Very Hard",
+
+                deleteTitle:"Delete Trick?",
+                deleteText:"Are you sure you want to delete this trick?",
+                cancel:"Cancel",
+                delete:"Delete",
+
+                added:"Trick added successfully!",
+                duplicate:"This trick already exists!",
+                selectTrick:"Please choose a trick.",
+                optionAdded:"Option added successfully!",
+                optionExists:"This option already exists!",
+                optionRemoved:"Option removed successfully!",
+                optionMissing:"Please choose an option.",
+                detailsSaved:"Details saved successfully!",
+                progress:"Progress",
+                detailsButton:"Details",
+                favoriteMark:"⭐ Favorite"
+            },
+
+            ar: {
+                menu:"☰ الصفحات",
+                languageButton:"English",
+
+                home:"الرئيسية",
+                skateHome:"التزلج - Skate",
+                skills:"مهاراتي - Skate",
+                challenges:"التحديات - Skate",
+                sessions:"الجلسات - Skate",
+                speed:"السرعة - Skate",
+                statistics:"الإحصائيات - Skate",
+                calisthenics:"الكاليستانيكس - الرئيسية",
+                exercises:"مكتبة التمارين - Calisthenics",
+                myExercises:"تماريني - Calisthenics",
+
+                title:"متتبع التزلج 🛼",
+                subtitle:"تابع تقدمك في التزلج",
+
+                addTitle:"إضافة مهارة جديدة",
+                chooseTrick:"اختر مهارة",
+                addTrick:"+ إضافة مهارة",
+
+                beginner:"مبتدئ",
+                intermediate:"متوسط",
+                advanced:"متقدم",
+                mastered:"متقن",
+
+                manageTitle:"⚙️ إدارة خيارات المهارات",
+                manageDescription:"أضف أو احذف المهارات من قائمة الاختيار.",
+                newOptionPlaceholder:"اكتب اسم المهارة الجديدة...",
+                addOption:"+ إضافة خيار جديد",
+                removeOption:"حذف خيار",
+                chooseRemove:"اختر خيارًا لحذفه",
+
+                findTitle:"🔍 البحث عن مهارة",
+                searchPlaceholder:"ابحث عن مهارة...",
+                allLevels:"كل المستويات",
+
+                myTricks:"🛼 مهاراتي",
+                noTricks:"لم يتم العثور على مهارات.",
+
+                details:"تفاصيل المهارة",
+                description:"الوصف",
+                descriptionPlaceholder:"اكتب وصف المهارة...",
+                notes:"ملاحظات",
+                notesPlaceholder:"اكتب ملاحظاتك...",
+                difficulty:"الصعوبة (1-5)",
+                dateLearned:"تاريخ التعلم",
+                favorite:"أضف إلى المفضلة ⭐",
+                saveDetails:"حفظ التفاصيل",
+                close:"إغلاق",
+
+                veryEasy:"سهل جدًا",
+                easy:"سهل",
+                medium:"متوسط",
+                hard:"صعب",
+                veryHard:"صعب جدًا",
+
+                deleteTitle:"حذف المهارة؟",
+                deleteText:"هل أنت متأكد أنك تريد حذف هذه المهارة؟",
+                cancel:"إلغاء",
+                delete:"حذف",
+
+                added:"تمت إضافة المهارة بنجاح!",
+                duplicate:"هذه المهارة موجودة بالفعل!",
+                selectTrick:"الرجاء اختيار مهارة.",
+                optionAdded:"تمت إضافة الخيار بنجاح!",
+                optionExists:"هذا الخيار موجود بالفعل!",
+                optionRemoved:"تم حذف الخيار بنجاح!",
+                optionMissing:"الرجاء اختيار خيار.",
+                detailsSaved:"تم حفظ التفاصيل بنجاح!",
+                progress:"التقدم",
+                detailsButton:"التفاصيل",
+                favoriteMark:"⭐ مفضلة"
+            }
+        };
+
+        function t(key) {
+            return translations[language][key];
+        }
+
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+            updateMenuLanguage();
+            renderAll();
+        }
+
+        function applyLanguage() {
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+            const ids = {
+                pageTitle:"title",
+                subtitle:"subtitle",
+                addTitle:"addTitle",
+                addTrickButton:"addTrick",
+                manageTitle:"manageTitle",
+                manageDescription:"manageDescription",
+                addOptionButton:"addOption",
+                removeOptionButton:"removeOption",
+                findTitle:"findTitle",
+                myTricksTitle:"myTricks",
+                emptyMessage:"noTricks",
+                detailsTitle:"details",
+                descriptionLabel:"description",
+                notesLabel:"notes",
+                difficultyLabel:"difficulty",
+                dateLearnedLabel:"dateLearned",
+                favoriteLabel:"favorite",
+                saveDetailsButton:"saveDetails",
+                closeDetailsButton:"close",
+                deleteTitle:"deleteTitle",
+                deleteText:"deleteText",
+                cancelDeleteButton:"cancel",
+                confirmDeleteButton:"delete"
+            };
+
+            for (let id in ids) {
+                document.getElementById(id).textContent = t(ids[id]);
+            }
+
+            document.getElementById("languageButton").textContent =
+                t("languageButton");
+
+            document.getElementById("newOption").placeholder =
+                t("newOptionPlaceholder");
+
+            document.getElementById("search").placeholder =
+                t("searchPlaceholder");
+
+            document.getElementById("descriptionInput").placeholder =
+                t("descriptionPlaceholder");
+
+            document.getElementById("notesInput").placeholder =
+                t("notesPlaceholder");
+
+            updateMenuLanguage();
+            updateLevelOptions();
+        }
+
+        // =====================================
+        // NAVIGATION MENU
+        // =====================================
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+        }
+
+        function updateMenuLanguage() {
+
+            const wrapper = document.getElementById("navigationWrapper");
+            const inner = document.getElementById("navigationInner");
+            const menu = document.getElementById("navigationMenu");
+
+            wrapper.style.justifyContent = "flex-start";
+            inner.style.alignItems = "flex-start";
+
+            menu.style.direction = "ltr";
+            menu.style.textAlign = "left";
+
+            document.getElementById("menuButton").textContent = t("menu");
+
+            const menuNames = {
+                home:"home",
+                skateHome:"skateHome",
+                skills:"skills",
+                challenges:"challenges",
+                sessions:"sessions",
+                speed:"speed",
+                statistics:"statistics",
+                calisthenics:"calisthenics",
+                exercises:"exercises",
+                myExercises:"myExercises"
+            };
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                const span = link.querySelector("span");
+
+                if (menuNames[link.dataset.page]) {
+                    span.textContent = t(menuNames[link.dataset.page]);
+                }
+
+                link.style.direction = "ltr";
+                link.style.textAlign = "left";
+
+            });
+
+            highlightCurrentPage();
+        }
+
+        function highlightCurrentPage() {
+
+            const currentPage = location.pathname.split("/").pop().toLowerCase();
+
+            const pageNames = {
+                "index.html":"home",
+
+                "st.html":"skateHome",
+                "skatetracker.html":"skateHome",
+
+                "mt.html":"skills",
+                "mytricks.html":"skills",
+
+                "c.html":"challenges",
+                "challenges.html":"challenges",
+
+                "se.html":"sessions",
+                "sessions.html":"sessions",
+
+                "sp.html":"speed",
+                "speed.html":"speed",
+
+                "sta.html":"statistics",
+                "statistics.html":"statistics",
+
+                "ca.html":"calisthenics",
+
+                "e.html":"exercises",
+
+                "me.html":"myExercises",
+                "myexercises.html":"myExercises"
+            };
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                if (link.dataset.page === pageNames[currentPage]) {
+
+                    link.style.color = "#00e5ff";
+                    link.style.background = "#293640";
+                    link.style.fontWeight = "bold";
+
+                } else {
+
+                    link.style.color = "white";
+                    link.style.background = "transparent";
+                    link.style.fontWeight = "normal";
+
+                }
+
+            });
+        }
+
+        document.addEventListener("click", function(event) {
+
+            const menu = document.getElementById("navigationMenu");
+            const button = document.getElementById("menuButton");
+
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.style.display = "none";
+            }
+
+        });
+
+        // =====================================
+        // TRICK OPTIONS
+        // =====================================
+
+        const defaultOptions = [
+            "Stand",
+            "Move Forward",
+            "Move Backward",
+            "One leg forward",
+            "One leg backward",
+            "One wheel forward",
+            "One wheel backward",
+            "One leg one wheel forward",
+            "One leg one wheel backward",
+            "Small jump",
+            "High jump",
+            "Spin"
+        ];
+
+        let trickOptions;
+
+        try {
+            const savedOptions = JSON.parse(localStorage.getItem("trickOptions"));
+            trickOptions = Array.isArray(savedOptions) ? savedOptions : [...defaultOptions];
+        } catch (error) {
+            trickOptions = [...defaultOptions];
+        }
+
+        function saveOptions() {
+            localStorage.setItem("trickOptions", JSON.stringify(trickOptions));
+        }
+
+        function showOptions() {
+
+            const trickSelect = document.getElementById("trickName");
+            const removeSelect = document.getElementById("removeOptionSelect");
+
+            trickSelect.innerHTML = "";
+            removeSelect.innerHTML = "";
+
+            const first = document.createElement("option");
+            first.value = "";
+            first.textContent = t("chooseTrick");
+            first.disabled = true;
+            first.selected = true;
+            trickSelect.appendChild(first);
+
+            const removeFirst = document.createElement("option");
+            removeFirst.value = "";
+            removeFirst.textContent = t("chooseRemove");
+            removeFirst.disabled = true;
+            removeFirst.selected = true;
+            removeSelect.appendChild(removeFirst);
+
+            trickOptions.forEach(option => {
+
+                const addOptionElement = document.createElement("option");
+                addOptionElement.value = option;
+                addOptionElement.textContent = option;
+                trickSelect.appendChild(addOptionElement);
+
+                const removeOptionElement = document.createElement("option");
+                removeOptionElement.value = option;
+                removeOptionElement.textContent = option;
+                removeSelect.appendChild(removeOptionElement);
+
+            });
+        }
+
+        function addOption() {
+
+            const input = document.getElementById("newOption");
+            const name = input.value.trim();
+            const message = document.getElementById("optionMessage");
+
+            if (!name) return;
+
+            if (trickOptions.some(option =>
+                option.toLowerCase() === name.toLowerCase()
+            )) {
+                message.style.color = "#ff7777";
+                message.textContent = t("optionExists");
+                return;
+            }
+
+            trickOptions.push(name);
+            saveOptions();
+            showOptions();
+
+            input.value = "";
+
+            message.style.color = "#58df91";
+            message.textContent = t("optionAdded");
+        }
+
+        function removeOption() {
+
+            const select = document.getElementById("removeOptionSelect");
+            const name = select.value;
+            const message = document.getElementById("optionMessage");
+
+            if (!name) {
+                message.style.color = "#ff7777";
+                message.textContent = t("optionMissing");
+                return;
+            }
+
+            trickOptions = trickOptions.filter(option => option !== name);
+
+            saveOptions();
+            showOptions();
+
+            message.style.color = "#58df91";
+            message.textContent = t("optionRemoved");
+        }
+
+        // =====================================
+        // TRICKS DATA
+        // =====================================
+
+        let tricks = [];
+
+        try {
+            const savedTricks = JSON.parse(localStorage.getItem("tricks"));
+            tricks = Array.isArray(savedTricks) ? savedTricks : [];
+        } catch (error) {
+            tricks = [];
+        }
+
+        function saveTricks() {
+            localStorage.setItem("tricks", JSON.stringify(tricks));
+        }
+
+        const progressLevels = {
+            Beginner:0,
+            Intermediate:25,
+            Advanced:50,
+            Mastered:100
+        };
+
+        function getLevelName(level) {
+            const names = {
+                Beginner:"beginner",
+                Intermediate:"intermediate",
+                Advanced:"advanced",
+                Mastered:"mastered"
+            };
+
+            return names[level] ? t(names[level]) : level;
+        }
+
+        function updateLevelOptions() {
+
+            const select = document.getElementById("level");
+            const current = select.value || "Beginner";
+
+            const levels = [
+                "Beginner",
+                "Intermediate",
+                "Advanced",
+                "Mastered"
+            ];
+
+            select.innerHTML = "";
+
+            levels.forEach(level => {
+
+                const option = document.createElement("option");
+                option.value = level;
+                option.textContent = getLevelName(level);
+
+                select.appendChild(option);
+
+            });
+
+            select.value = levels.includes(current) ? current : "Beginner";
+
+            const filter = document.getElementById("filter");
+            const filterValue = filter.value || "All";
+
+            filter.innerHTML = "";
+
+            const all = document.createElement("option");
+            all.value = "All";
+            all.textContent = t("allLevels");
+            filter.appendChild(all);
+
+            levels.forEach(level => {
+
+                const option = document.createElement("option");
+                option.value = level;
+                option.textContent = getLevelName(level);
+                filter.appendChild(option);
+
+            });
+
+            filter.value = filterValue;
+        }
+
+        // =====================================
+        // ADD TRICK
+        // =====================================
+
+        function addTrick() {
+
+            const name = document.getElementById("trickName").value;
+            const level = document.getElementById("level").value;
+            const message = document.getElementById("addMessage");
+
+            if (!name) {
+                message.style.color = "#ff7777";
+                message.textContent = t("selectTrick");
+                return;
+            }
+
+            if (tricks.some(trick =>
+                trick.name.toLowerCase() === name.toLowerCase()
+            )) {
+                message.style.color = "#ff7777";
+                message.textContent = t("duplicate");
+                return;
+            }
+
+            tricks.push({
+                name:name,
+                level:level,
+                progress:progressLevels[level],
+                description:"",
+                notes:"",
+                difficulty:3,
+                dateLearned:"",
+                favorite:false
+            });
+
+            saveTricks();
+            renderTricks();
+
+            document.getElementById("trickName").selectedIndex = 0;
+
+            message.style.color = "#58df91";
+            message.textContent = t("added");
+        }
+
+        // =====================================
+        // RENDER TRICKS
+        // =====================================
+
+        function renderTricks() {
+
+            const container = document.getElementById("trickList");
+            const empty = document.getElementById("emptyMessage");
+
+            container.innerHTML = "";
+
+            const search = document.getElementById("search").value.toLowerCase();
+            const filter = document.getElementById("filter").value;
+
+            const filtered = tricks
+                .map((trick, index) => ({ trick, index }))
+                .filter(item => {
+
+                    const matchesSearch =
+                        item.trick.name.toLowerCase().includes(search);
+
+                    const matchesLevel =
+                        filter === "All" || item.trick.level === filter;
+
+                    return matchesSearch && matchesLevel;
+                });
+
+            if (filtered.length === 0) {
+                empty.style.display = "block";
+                return;
+            }
+
+            empty.style.display = "none";
+
+            filtered.forEach(item => {
+
+                const trick = item.trick;
+                const index = item.index;
+
+                const card = document.createElement("div");
+
+                card.style.cssText =
+                    "background:#101418; padding:16px; border-radius:12px; margin-bottom:13px;";
+
+                const top = document.createElement("div");
+
+                top.style.cssText =
+                    "display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;";
+
+                const name = document.createElement("strong");
+                name.textContent = trick.name;
+                name.style.cssText = "font-size:17px;";
+
+                const level = document.createElement("span");
+                level.textContent = getLevelName(trick.level);
+                level.style.cssText =
+                    "color:#00e5ff; font-size:13px;";
+
+                top.appendChild(name);
+                top.appendChild(level);
+
+                if (trick.favorite) {
+                    const favorite = document.createElement("span");
+                    favorite.textContent = "⭐";
+                    name.appendChild(favorite);
+                }
+
+                const progressValue = Math.max(
+                    0,
+                    Math.min(100, Number(trick.progress) || 0)
+                );
+
+                const progressText = document.createElement("p");
+                progressText.textContent =
+                    t("progress") + ": " + progressValue + "%";
+
+                progressText.style.cssText =
+                    "color:#9baab5; font-size:13px; margin:15px 0 7px;";
+
+                const progressBar = document.createElement("div");
+                progressBar.style.cssText =
+                    "height:8px; background:#394650; border-radius:10px; overflow:hidden;";
+
+                const progressFill = document.createElement("div");
+                progressFill.style.cssText =
+                    "height:100%; width:" + progressValue + "%; background:#00e5ff; border-radius:10px;";
+
+                progressBar.appendChild(progressFill);
+
+                const buttons = document.createElement("div");
+                buttons.style.cssText =
+                    "display:flex; gap:8px; margin-top:15px; flex-wrap:wrap;";
+
+                const detailsButton = document.createElement("button");
+                detailsButton.textContent = "✏️ " + t("detailsButton");
+
+                detailsButton.style.cssText =
+                    "flex:1; background:#293640; color:#00e5ff; border:1px solid #00e5ff; padding:10px; border-radius:8px; cursor:pointer;";
+
+                detailsButton.onclick = () => openDetails(index);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "✕ " + t("delete");
+
+                deleteButton.style.cssText =
+                    "background:#394650; color:white; border:none; padding:10px 13px; border-radius:8px; cursor:pointer;";
+
+                deleteButton.onclick = () => openDeleteModal(index);
+
+                buttons.appendChild(detailsButton);
+                buttons.appendChild(deleteButton);
+
+                card.appendChild(top);
+                card.appendChild(progressText);
+                card.appendChild(progressBar);
+                card.appendChild(buttons);
+
+                container.appendChild(card);
+            });
+        }
+
+        // =====================================
+        // TRICK DETAILS
+        // =====================================
+
+        let selectedTrickIndex = null;
+
+        function openDetails(index) {
+
+            selectedTrickIndex = index;
+
+            const trick = tricks[index];
+
+            document.getElementById("descriptionInput").value =
+                trick.description || "";
+
+            document.getElementById("notesInput").value =
+                trick.notes || "";
+
+            document.getElementById("difficultyInput").value =
+                trick.difficulty || 3;
+
+            document.getElementById("dateLearnedInput").value =
+                trick.dateLearned || "";
+
+            document.getElementById("favoriteInput").checked =
+                trick.favorite === true;
+
+            document.getElementById("detailsTitle").textContent =
+                t("details") + ": " + trick.name;
+
+            document.getElementById("detailsModal").style.display = "flex";
+        }
+
+        function saveDetails() {
+
+            if (selectedTrickIndex === null) return;
+
+            const trick = tricks[selectedTrickIndex];
+
+            trick.description =
+                document.getElementById("descriptionInput").value;
+
+            trick.notes =
+                document.getElementById("notesInput").value;
+
+            trick.difficulty =
+                Number(document.getElementById("difficultyInput").value);
+
+            trick.dateLearned =
+                document.getElementById("dateLearnedInput").value;
+
+            trick.favorite =
+                document.getElementById("favoriteInput").checked;
+
+            saveTricks();
+            closeDetails();
+            renderTricks();
+        }
+
+        function closeDetails() {
+
+            selectedTrickIndex = null;
+
+            document.getElementById("detailsModal").style.display = "none";
+        }
+
+        // =====================================
+        // DELETE TRICK
+        // =====================================
+
+        let deleteTrickIndex = null;
+
+        function openDeleteModal(index) {
+
+            deleteTrickIndex = index;
+
+            document.getElementById("deleteModal").style.display = "flex";
+        }
+
+        function closeDeleteModal() {
+
+            deleteTrickIndex = null;
+
+            document.getElementById("deleteModal").style.display = "none";
+        }
+
+        function confirmDelete() {
+
+            if (deleteTrickIndex === null) return;
+
+            tricks.splice(deleteTrickIndex, 1);
+
+            saveTricks();
+            closeDeleteModal();
+            renderTricks();
+        }
+
+        // =====================================
+        // RENDER ALL
+        // =====================================
+
+        function renderAll() {
+            showOptions();
+            updateLevelOptions();
+            renderTricks();
+        }
+
+        // =====================================
+        // START
+        // =====================================
+
+        applyLanguage();
+        highlightCurrentPage();
+        renderAll();
+
+    </script>
+
+</body>
+</html>

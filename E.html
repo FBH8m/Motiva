@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTIVA - Exercise Library</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation -->
+    <div id="navigationWrapper" style="display:flex; justify-content:flex-start; margin-bottom:20px; position:relative; z-index:100;">
+
+        <div id="navigationInner" style="display:flex; flex-direction:column; align-items:flex-start; width:100%;">
+
+            <button onclick="toggleMenu()" id="menuButton"
+                style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; font-size:15px; font-weight:normal; border-radius:8px; cursor:pointer;">
+                ☰ Pages
+            </button>
+
+            <div id="navigationMenu"
+                style="display:none; width:250px; max-width:calc(100vw - 60px); box-sizing:border-box; background:#1b242d; border:1px solid #394650; border-radius:16px; margin-top:8px; padding:8px; overflow:hidden;">
+
+                <a href="index.html" class="navLink" data-page="home"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Home
+                </a>
+
+                <a href="ST.html" class="navLink" data-page="skateHome"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Skate - Home
+                </a>
+
+                <a href="MT.html" class="navLink" data-page="skills"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Skate - My Skills
+                </a>
+
+                <a href="C.html" class="navLink" data-page="challenges"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Skate - Challenges
+                </a>
+
+                <a href="SE.html" class="navLink" data-page="sessions"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Skate - Sessions
+                </a>
+
+                <a href="SP.html" class="navLink" data-page="speed"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Skate - Speed
+                </a>
+
+                <a href="STA.html" class="navLink" data-page="statistics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Skate - Statistics
+                </a>
+
+                <a href="CA.html" class="navLink" data-page="calisthenics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Calisthenics - Home
+                </a>
+
+                <a href="E.html" class="navLink active" data-page="exercises"
+                    style="display:block; color:#00e5ff; background:#293640; font-weight:bold; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Calisthenics - Exercise Library
+                </a>
+
+                <a href="ME.html" class="navLink" data-page="myExercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">
+                    Calisthenics - My Exercises
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦 العربية
+        </button>
+
+    </div>
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:25px;">
+
+        <h1 id="pageTitle" style="color:#00e5ff; font-size:30px; margin-bottom:8px;">
+            EXERCISE LIBRARY
+        </h1>
+
+        <p id="subtitle" style="color:#aab4bd; font-size:14px;">
+            Explore exercises. Build your strength.
+        </p>
+
+    </header>
+
+    <!-- Statistics -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:22px;">
+
+        <div style="background:#1b242d; padding:16px; border-radius:10px; text-align:center;">
+            <h2 id="totalCount" style="color:#00e5ff; margin:0; font-size:27px;">0</h2>
+            <p id="totalLabel" style="color:#aab4bd; font-size:13px; margin-bottom:0;">Total Exercises</p>
+        </div>
+
+        <div style="background:#1b242d; padding:16px; border-radius:10px; text-align:center;">
+            <h2 id="selectedCount" style="color:#00e5ff; margin:0; font-size:27px;">0</h2>
+            <p id="selectedLabel" style="color:#aab4bd; font-size:13px; margin-bottom:0;">My Exercises</p>
+        </div>
+
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex; gap:8px; margin-bottom:18px;">
+
+        <button onclick="changeTab('library')" id="libraryTab"
+            style="flex:1; background:#00e5ff; color:#101418; border:none; padding:12px 5px; border-radius:8px; font-weight:bold; cursor:pointer;">
+            Exercise Library
+        </button>
+
+        <button onclick="changeTab('my')" id="myTab"
+            style="flex:1; background:#1b242d; color:white; border:1px solid #34434e; padding:12px 5px; border-radius:8px; cursor:pointer;">
+            My Exercises
+        </button>
+
+    </div>
+
+    <!-- Search -->
+    <div style="background:#1b242d; padding:15px; border-radius:10px; margin-bottom:15px;">
+
+        <input id="searchInput" type="text" oninput="renderExercises()"
+            placeholder="Search exercises..."
+            style="width:100%; box-sizing:border-box; background:#101418; color:white; border:1px solid #34434e; padding:12px; border-radius:7px; outline:none;">
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+
+            <select id="levelFilter" onchange="renderExercises()"
+                style="width:100%; background:#101418; color:white; border:1px solid #34434e; padding:11px; border-radius:7px;">
+
+                <option value="all">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Novice">Novice</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Expert">Expert</option>
+
+            </select>
+
+            <select id="categoryFilter" onchange="renderExercises()"
+                style="width:100%; background:#101418; color:white; border:1px solid #34434e; padding:11px; border-radius:7px;">
+
+                <option value="all">All Categories</option>
+                <option value="Strength">Strength</option>
+                <option value="Core">Core</option>
+                <option value="Legs">Legs</option>
+                <option value="Skills">Skills</option>
+                <option value="Flexibility">Flexibility</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- Results Count -->
+    <p id="resultsLabel" style="color:#aab4bd; font-size:13px; margin-bottom:12px;">
+        Showing all exercises
+    </p>
+
+    <!-- Exercise List -->
+    <div id="exerciseList"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" style="display:none; text-align:center; background:#1b242d; padding:25px; border-radius:10px; margin-top:15px;">
+
+        <h2 style="color:#00e5ff;">🔎</h2>
+
+        <p id="emptyText" style="color:#aab4bd;">
+            No exercises found.
+        </p>
+
+    </div>
+
+    <!-- Add Custom Exercise -->
+    <div id="customExerciseBox" style="background:#1b242d; padding:18px; border-radius:10px; margin-top:25px;">
+
+        <h2 id="customTitle" style="color:#00e5ff; font-size:19px; margin-top:0;">
+            Add Your Own Exercise
+        </h2>
+
+        <p id="customDescription" style="color:#aab4bd; font-size:13px;">
+            Can't find an exercise? Add your own.
+        </p>
+
+        <input id="customName" type="text" placeholder="Exercise name"
+            style="width:100%; box-sizing:border-box; background:#101418; color:white; border:1px solid #34434e; padding:12px; border-radius:7px; margin-bottom:10px;">
+
+        <select id="customLevel"
+            style="width:100%; background:#101418; color:white; border:1px solid #34434e; padding:12px; border-radius:7px; margin-bottom:10px;">
+
+            <option value="Beginner">Beginner</option>
+            <option value="Novice">Novice</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+
+        </select>
+
+        <select id="customCategory"
+            style="width:100%; background:#101418; color:white; border:1px solid #34434e; padding:12px; border-radius:7px; margin-bottom:12px;">
+
+            <option value="Strength">Strength</option>
+            <option value="Core">Core</option>
+            <option value="Legs">Legs</option>
+            <option value="Skills">Skills</option>
+            <option value="Flexibility">Flexibility</option>
+
+        </select>
+
+        <button onclick="addCustomExercise()" id="addCustomButton"
+            style="width:100%; background:#00e5ff; color:#101418; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">
+            + Add Exercise
+        </button>
+
+        <p id="message" style="font-size:13px; color:#00e5ff; margin-bottom:0;"></p>
+
+    </div>
+
+    <!-- Exercise Details Modal -->
+    <div id="detailsModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:10; padding:20px; overflow-y:auto;">
+
+        <div style="background:#1b242d; border:1px solid #34434e; border-radius:14px; padding:20px; max-width:450px; margin:50px auto;">
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+
+                <h2 id="detailName" style="color:#00e5ff; margin-top:0;"></h2>
+
+                <button onclick="closeDetails()"
+                    style="background:none; color:white; border:none; font-size:25px; cursor:pointer;">
+                    ×
+                </button>
+
+            </div>
+
+            <p id="detailLevel" style="color:#00e5ff;"></p>
+
+            <p id="detailCategory" style="color:#aab4bd;"></p>
+
+            <p id="detailDescription" style="line-height:1.7; color:#d0d8de;"></p>
+
+            <button id="detailAction" onclick="toggleSelectedFromDetails()"
+                style="width:100%; background:#00e5ff; color:#101418; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:15px;">
+                Add to My Exercises
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align:center; color:#687680; font-size:12px; padding:25px 0 10px;">
+        MOTIVA © 2026
+    </footer>
+
+
+<script>
+
+    // Language
+    let language = localStorage.getItem("skateLanguage") || "en";
+
+    // Storage
+    const selectedKey = "motivaCalisthenicsExercises";
+    const customKey = "motivaCustomExercises";
+
+    function loadArray(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(data) ? data : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    let selectedExercises = loadArray(selectedKey);
+    let customExercises = loadArray(customKey);
+
+    let currentTab = "library";
+    let currentExerciseId = null;
+
+
+    // Exercise Library
+    const exercises = [
+
+        // BEGINNER - Strength
+        {id:"push-up",name:"Push-up",level:"Beginner",category:"Strength",description:"A basic upper-body exercise that works the chest, shoulders and triceps."},
+        {id:"knee-push-up",name:"Knee Push-up",level:"Beginner",category:"Strength",description:"A modified push-up variation that helps build upper-body strength."},
+        {id:"wall-push-up",name:"Wall Push-up",level:"Beginner",category:"Strength",description:"A beginner-friendly pushing exercise performed against a wall."},
+        {id:"incline-push-up",name:"Incline Push-up",level:"Beginner",category:"Strength",description:"A push-up variation performed with the hands on an elevated surface."},
+        {id:"negative-push-up",name:"Negative Push-up",level:"Beginner",category:"Strength",description:"Focuses on controlling the lowering part of a push-up."},
+
+        // BEGINNER - Core
+        {id:"plank",name:"Plank",level:"Beginner",category:"Core",description:"A core stability exercise performed while holding a straight body position."},
+        {id:"dead-bug",name:"Dead Bug",level:"Beginner",category:"Core",description:"A controlled core exercise that trains coordination and stability."},
+        {id:"crunches",name:"Crunches",level:"Beginner",category:"Core",description:"A basic abdominal exercise using a small controlled trunk movement."},
+        {id:"lying-leg-raises",name:"Lying Leg Raises",level:"Beginner",category:"Core",description:"An abdominal exercise performed while lying on your back."},
+        {id:"bird-dog",name:"Bird Dog",level:"Beginner",category:"Core",description:"A core stability movement involving opposite arm and leg extensions."},
+
+        // BEGINNER - Legs
+        {id:"bodyweight-squat",name:"Bodyweight Squat",level:"Beginner",category:"Legs",description:"A fundamental lower-body movement using your own bodyweight."},
+        {id:"reverse-lunge",name:"Reverse Lunge",level:"Beginner",category:"Legs",description:"A single-leg exercise that works the thighs and glutes."},
+        {id:"glute-bridge",name:"Glute Bridge",level:"Beginner",category:"Legs",description:"A hip extension exercise performed while lying on your back."},
+        {id:"calf-raises",name:"Calf Raises",level:"Beginner",category:"Legs",description:"A lower-leg exercise involving controlled heel raises."},
+        {id:"wall-sit",name:"Wall Sit",level:"Beginner",category:"Legs",description:"An isometric leg exercise performed with your back against a wall."},
+
+        // NOVICE
+        {id:"standard-pull-up",name:"Pull-up",level:"Novice",category:"Strength",description:"An upper-body pulling exercise performed on a pull-up bar. Build up gradually with suitable assistance."},
+        {id:"chin-up",name:"Chin-up",level:"Novice",category:"Strength",description:"A vertical pulling movement using an underhand grip."},
+        {id:"parallel-bar-dips",name:"Parallel Bar Dips",level:"Novice",category:"Strength",description:"An upper-body pushing exercise using parallel bars."},
+        {id:"diamond-push-up",name:"Diamond Push-up",level:"Novice",category:"Strength",description:"A push-up variation that places more emphasis on the triceps."},
+        {id:"pike-push-up",name:"Pike Push-up",level:"Novice",category:"Strength",description:"A pushing variation that places more emphasis on the shoulders."},
+        {id:"hanging-knee-raises",name:"Hanging Knee Raises",level:"Novice",category:"Core",description:"A core exercise performed while hanging from a bar."},
+        {id:"side-plank",name:"Side Plank",level:"Novice",category:"Core",description:"A core stability exercise performed on one side."},
+        {id:"mountain-climbers",name:"Mountain Climbers",level:"Novice",category:"Core",description:"A dynamic bodyweight movement involving alternating knee drives."},
+        {id:"bulgarian-split-squat",name:"Bulgarian Split Squat",level:"Novice",category:"Legs",description:"A single-leg squat variation with the rear foot elevated."},
+        {id:"step-ups",name:"Step-ups",level:"Novice",category:"Legs",description:"A lower-body exercise involving stepping onto a stable elevated surface."},
+
+        // INTERMEDIATE
+        {id:"archer-push-up",name:"Archer Push-up",level:"Intermediate",category:"Strength",description:"A side-to-side push-up variation with more emphasis on one arm."},
+        {id:"decline-push-up",name:"Decline Push-up",level:"Intermediate",category:"Strength",description:"A push-up variation with the feet elevated on a stable surface."},
+        {id:"close-grip-pull-up",name:"Close-Grip Pull-up",level:"Intermediate",category:"Strength",description:"A pull-up variation using a closer hand position."},
+        {id:"tuck-front-lever",name:"Tuck Front Lever",level:"Intermediate",category:"Skills",description:"A horizontal hanging skill with the knees tucked. Requires appropriate preparation."},
+        {id:"l-sit",name:"L-sit",level:"Intermediate",category:"Skills",description:"A static support skill with the legs held forward."},
+        {id:"tuck-planche",name:"Tuck Planche",level:"Intermediate",category:"Skills",description:"A demanding balance and strength skill with knees tucked."},
+        {id:"hanging-leg-raises",name:"Hanging Leg Raises",level:"Intermediate",category:"Core",description:"A hanging core exercise involving controlled leg lifts."},
+        {id:"pistol-squat-assisted",name:"Assisted Pistol Squat",level:"Intermediate",category:"Legs",description:"A single-leg squat variation performed with support as needed."},
+        {id:"cossack-squat",name:"Cossack Squat",level:"Intermediate",category:"Legs",description:"A side-to-side squat variation that challenges mobility and leg strength."},
+
+        // ADVANCED
+        {id:"muscle-up",name:"Muscle-up",level:"Advanced",category:"Skills",description:"A combination of a pull-up and a transition into a support above the bar."},
+        {id:"handstand",name:"Handstand",level:"Advanced",category:"Skills",description:"An inverted balance skill requiring body control and shoulder strength."},
+        {id:"handstand-push-up",name:"Handstand Push-up",level:"Advanced",category:"Strength",description:"An advanced vertical pushing exercise."},
+        {id:"front-lever",name:"Front Lever",level:"Advanced",category:"Skills",description:"A horizontal body hold while hanging from a bar."},
+        {id:"back-lever",name:"Back Lever",level:"Advanced",category:"Skills",description:"A static strength skill performed while suspended from a bar."},
+        {id:"dragon-flag",name:"Dragon Flag",level:"Advanced",category:"Core",description:"An advanced core exercise involving a controlled body lever."},
+
+        // EXPERT
+        {id:"full-planche",name:"Full Planche",level:"Expert",category:"Skills",description:"An advanced straight-arm balance skill requiring substantial preparation."},
+        {id:"one-arm-pull-up",name:"One-arm Pull-up",level:"Expert",category:"Skills",description:"An advanced one-arm pulling skill."},
+        {id:"straddle-planche",name:"Straddle Planche",level:"Expert",category:"Skills",description:"A planche variation with the legs separated."},
+        {id:"full-front-lever",name:"Full Front Lever",level:"Expert",category:"Skills",description:"A full horizontal body hold using straight arms."},
+        {id:"human-flag",name:"Human Flag",level:"Expert",category:"Skills",description:"A demanding sideways body hold supported by a vertical pole."},
+
+        // FLEXIBILITY
+        {id:"shoulder-mobility",name:"Shoulder Mobility",level:"Beginner",category:"Flexibility",description:"Gentle shoulder mobility movements."},
+        {id:"wrist-mobility",name:"Wrist Mobility",level:"Beginner",category:"Flexibility",description:"Gentle wrist movements to improve comfortable range of motion."},
+        {id:"hip-flexor-stretch",name:"Hip Flexor Stretch",level:"Beginner",category:"Flexibility",description:"A gentle stretch for the front of the hips."},
+        {id:"hamstring-stretch",name:"Hamstring Stretch",level:"Beginner",category:"Flexibility",description:"A gentle stretch for the back of the thighs."}
+
+    ];
+
+
+    // Translations
+    const text = {
+
+        en: {
+            title:"EXERCISE LIBRARY",
+            subtitle:"Explore exercises. Build your strength.",
+            total:"Total Exercises",
+            selected:"My Exercises",
+            library:"Exercise Library",
+            my:"My Exercises",
+            search:"Search exercises...",
+            allLevels:"All Levels",
+            allCategories:"All Categories",
+            results:"Showing",
+            exercises:"exercises",
+            noResults:"No exercises found.",
+            customTitle:"Add Your Own Exercise",
+            customDescription:"Can't find an exercise? Add your own.",
+            namePlaceholder:"Exercise name",
+            add:"+ Add Exercise",
+            added:"Exercise added successfully!",
+            duplicate:"This exercise already exists.",
+            enterName:"Please enter an exercise name.",
+            details:"Exercise Details",
+            addToMy:"Add to My Exercises",
+            removeFromMy:"Remove from My Exercises",
+            level:"Level",
+            category:"Category",
+            addedToMy:"Added to My Exercises",
+            removedFromMy:"Removed from My Exercises",
+            strength:"Strength",
+            core:"Core",
+            legs:"Legs",
+            skills:"Skills",
+            flexibility:"Flexibility",
+            beginner:"Beginner",
+            novice:"Novice",
+            intermediate:"Intermediate",
+            advanced:"Advanced",
+            expert:"Expert",
+            emptyMy:"You haven't added any exercises yet.",
+            libraryEmpty:"No exercises match your search.",
+            all:"All"
+        },
+
+        ar: {
+            title:"مكتبة التمارين",
+            subtitle:"اكتشف التمارين. طوّر قوتك.",
+            total:"إجمالي التمارين",
+            selected:"تماريني",
+            library:"مكتبة التمارين",
+            my:"تماريني",
+            search:"ابحث عن تمرين...",
+            allLevels:"كل المستويات",
+            allCategories:"كل التصنيفات",
+            results:"عرض",
+            exercises:"تمرين",
+            noResults:"لم يتم العثور على تمارين.",
+            customTitle:"أضف تمرينك الخاص",
+            customDescription:"لم تجد التمرين الذي تبحث عنه؟ أضفه بنفسك.",
+            namePlaceholder:"اسم التمرين",
+            add:"+ إضافة تمرين",
+            added:"تمت إضافة التمرين بنجاح!",
+            duplicate:"هذا التمرين موجود بالفعل.",
+            enterName:"الرجاء كتابة اسم التمرين.",
+            details:"تفاصيل التمرين",
+            addToMy:"إضافة إلى تماريني",
+            removeFromMy:"إزالة من تماريني",
+            level:"المستوى",
+            category:"التصنيف",
+            addedToMy:"تمت إضافته إلى تماريني",
+            removedFromMy:"تمت إزالته من تماريني",
+            strength:"القوة",
+            core:"عضلات الجذع",
+            legs:"الأرجل",
+            skills:"المهارات",
+            flexibility:"المرونة",
+            beginner:"مبتدئ",
+            novice:"مبتدئ متقدم",
+            intermediate:"متوسط",
+            advanced:"متقدم",
+            expert:"خبير",
+            emptyMy:"لم تضف أي تمارين بعد.",
+            libraryEmpty:"لا توجد تمارين تطابق البحث.",
+            all:"الكل"
+        }
+
+    };
+
+
+    function saveData() {
+        localStorage.setItem(selectedKey, JSON.stringify(selectedExercises));
+        localStorage.setItem(customKey, JSON.stringify(customExercises));
+    }
+
+
+    function getAllExercises() {
+        return [...exercises, ...customExercises];
+    }
+
+
+    function isSelected(id) {
+        return selectedExercises.some(item => item.id === id);
+    }
+
+
+    function getLevelName(level) {
+        return text[language][level.toLowerCase()] || level;
+    }
+
+
+    function getCategoryName(category) {
+        return text[language][category.toLowerCase()] || category;
+    }
+
+
+    // Navigation
+    function toggleMenu() {
+        const menu = document.getElementById("navigationMenu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+
+    function updateMenuLanguage() {
+
+        const t = {
+            en: {
+                menuButton:"☰ Pages",
+                menu:{
+                    home:"Home",
+                    skateHome:"Skate - Home",
+                    skills:"Skate - My Skills",
+                    challenges:"Skate - Challenges",
+                    sessions:"Skate - Sessions",
+                    speed:"Skate - Speed",
+                    statistics:"Skate - Statistics",
+                    calisthenics:"Calisthenics - Home",
+                    exercises:"Calisthenics - Exercise Library",
+                    myExercises:"Calisthenics - My Exercises"
+                }
+            },
+
+            ar: {
+                menuButton:"☰ الصفحات",
+                menu:{
+                    home:"الرئيسية",
+                    skateHome:"السكيت - الرئيسية",
+                    skills:"السكيت - مهاراتي",
+                    challenges:"السكيت - التحديات",
+                    sessions:"السكيت - الجلسات",
+                    speed:"السكيت - السرعة",
+                    statistics:"السكيت - الإحصائيات",
+                    calisthenics:"الكاليستانيكس - الرئيسية",
+                    exercises:"الكاليستانيكس - مكتبة التمارين",
+                    myExercises:"الكاليستانيكس - تماريني"
+                }
+            }
+        };
+
+        const menuText = t[language];
+
+        document.getElementById("navigationWrapper").style.justifyContent = "flex-start";
+        document.getElementById("navigationInner").style.alignItems = "flex-start";
+
+        document.getElementById("menuButton").textContent =
+            menuText.menuButton;
+
+        const menu = document.getElementById("navigationMenu");
+        menu.style.direction = "ltr";
+        menu.style.textAlign = "left";
+
+        document.querySelectorAll(".navLink").forEach(link => {
+
+            const page = link.dataset.page;
+
+            link.textContent = menuText.menu[page];
+            link.style.textAlign = "left";
+
+            if (page === "exercises") {
+                link.style.color = "#00e5ff";
+                link.style.background = "#293640";
+                link.style.fontWeight = "bold";
+            } else {
+                link.style.color = "white";
+                link.style.background = "transparent";
+                link.style.fontWeight = "normal";
+            }
+
+        });
+
+    }
+
+
+    // Tabs
+    function changeTab(tab) {
+
+        currentTab = tab;
+
+        document.getElementById("libraryTab").style.background =
+            tab === "library" ? "#00e5ff" : "#1b242d";
+
+        document.getElementById("libraryTab").style.color =
+            tab === "library" ? "#101418" : "white";
+
+        document.getElementById("myTab").style.background =
+            tab === "my" ? "#00e5ff" : "#1b242d";
+
+        document.getElementById("myTab").style.color =
+            tab === "my" ? "#101418" : "white";
+
+        document.getElementById("customExerciseBox").style.display =
+            tab === "library" ? "block" : "none";
+
+        renderExercises();
+
+    }
+
+
+    // Render Exercises
+    function renderExercises() {
+
+        const container = document.getElementById("exerciseList");
+
+        container.innerHTML = "";
+
+        const search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+        const level = document.getElementById("levelFilter").value;
+
+        const category = document.getElementById("categoryFilter").value;
+
+        let list = currentTab === "library" ? getAllExercises() : getAllExercises().filter(item => isSelected(item.id));
+
+        list = list.filter(item => {
+
+            const matchesSearch =
+                item.name.toLowerCase().includes(search);
+
+            const matchesLevel =
+                level === "all" || item.level === level;
+
+            const matchesCategory =
+                category === "all" || item.category === category;
+
+            return matchesSearch && matchesLevel && matchesCategory;
+
+        });
+
+        document.getElementById("resultsLabel").textContent =
+            language === "en"
+                ? "Showing " + list.length + " exercises"
+                : "عرض " + list.length + " تمرين";
+
+        document.getElementById("emptyState").style.display =
+            list.length === 0 ? "block" : "none";
+
+        document.getElementById("emptyText").textContent =
+            currentTab === "my"
+                ? text[language].emptyMy
+                : text[language].libraryEmpty;
+
+        list.forEach(item => {
+
+            const selected = isSelected(item.id);
+
+            const card = document.createElement("div");
+
+            card.style.cssText =
+                "background:#1b242d; padding:16px; border-radius:10px; margin-bottom:12px; border:1px solid #26333c;";
+
+            const top = document.createElement("div");
+            top.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px;";
+
+            const name = document.createElement("h3");
+            name.textContent = item.name;
+            name.style.cssText = "margin:0; color:#00e5ff; font-size:17px;";
+
+            const levelBadge = document.createElement("span");
+            levelBadge.textContent = getLevelName(item.level);
+            levelBadge.style.cssText =
+                "font-size:11px; color:#00e5ff; background:#263b45; padding:6px 8px; border-radius:20px; white-space:nowrap;";
+
+            top.appendChild(name);
+            top.appendChild(levelBadge);
+
+            const categoryText = document.createElement("p");
+            categoryText.textContent = getCategoryName(item.category);
+            categoryText.style.cssText = "color:#aab4bd; font-size:12px; margin:12px 0;";
+
+            const buttons = document.createElement("div");
+            buttons.style.cssText = "display:flex; gap:8px;";
+
+            const detailsButton = document.createElement("button");
+            detailsButton.textContent = language === "en" ? "Details" : "التفاصيل";
+            detailsButton.style.cssText =
+                "flex:1; background:#26333c; color:white; border:1px solid #40515d; padding:10px; border-radius:7px; cursor:pointer;";
+
+            detailsButton.onclick = () => showDetails(item.id);
+
+            const addButton = document.createElement("button");
+            addButton.textContent = selected
+                ? (language === "en" ? "✓ Added" : "✓ مضاف")
+                : (language === "en" ? "+ Add" : "+ إضافة");
+
+            addButton.style.cssText =
+                "flex:1; background:" + (selected ? "#263b45" : "#00e5ff") +
+                "; color:" + (selected ? "#00e5ff" : "#101418") +
+                "; border:1px solid #00e5ff; padding:10px; border-radius:7px; cursor:pointer; font-weight:bold;";
+
+            addButton.onclick = () => toggleExercise(item.id);
+
+            buttons.appendChild(detailsButton);
+            buttons.appendChild(addButton);
+
+            card.appendChild(top);
+            card.appendChild(categoryText);
+            card.appendChild(buttons);
+
+            container.appendChild(card);
+
+        });
+
+        updateStatistics();
+
+    }
+
+
+    // Statistics
+    function updateStatistics() {
+
+        document.getElementById("totalCount").textContent =
+            getAllExercises().length;
+
+        document.getElementById("selectedCount").textContent =
+            selectedExercises.length;
+
+    }
+
+
+    // Add / Remove
+    function toggleExercise(id) {
+
+        const item = getAllExercises().find(exercise => exercise.id === id);
+
+        if (!item) return;
+
+        if (isSelected(id)) {
+
+            selectedExercises = selectedExercises.filter(exercise => exercise.id !== id);
+
+        } else {
+
+            selectedExercises.push({
+                id: item.id,
+                name: item.name,
+                level: item.level,
+                category: item.category,
+                progress: 0,
+                sets: 0,
+                reps: 0,
+                notes: ""
+            });
+
+        }
+
+        saveData();
+
+        renderExercises();
+
+        if (currentExerciseId === id) {
+            updateDetailButton();
+        }
+
+    }
+
+
+    // Details
+    function showDetails(id) {
+
+        const item = getAllExercises().find(exercise => exercise.id === id);
+
+        if (!item) return;
+
+        currentExerciseId = id;
+
+        document.getElementById("detailName").textContent = item.name;
+
+        document.getElementById("detailLevel").textContent =
+            text[language].level + ": " + getLevelName(item.level);
+
+        document.getElementById("detailCategory").textContent =
+            text[language].category + ": " + getCategoryName(item.category);
+
+        document.getElementById("detailDescription").textContent =
+            item.description;
+
+        updateDetailButton();
+
+        document.getElementById("detailsModal").style.display = "block";
+
+    }
+
+
+    function updateDetailButton() {
+
+        const button = document.getElementById("detailAction");
+
+        button.textContent = isSelected(currentExerciseId)
+            ? text[language].removeFromMy
+            : text[language].addToMy;
+
+    }
+
+
+    function toggleSelectedFromDetails() {
+
+        if (!currentExerciseId) return;
+
+        toggleExercise(currentExerciseId);
+
+    }
+
+
+    function closeDetails() {
+        document.getElementById("detailsModal").style.display = "none";
+        currentExerciseId = null;
+    }
+
+
+    document.getElementById("detailsModal").addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeDetails();
+        }
+    });
+
+
+    // Custom Exercise
+    function addCustomExercise() {
+
+        const name = document.getElementById("customName").value.trim();
+
+        const level = document.getElementById("customLevel").value;
+
+        const category = document.getElementById("customCategory").value;
+
+        const message = document.getElementById("message");
+
+        message.style.color = "#00e5ff";
+
+        if (!name) {
+            message.textContent = text[language].enterName;
+            return;
+        }
+
+        const exists = getAllExercises().some(item =>
+            item.name.toLowerCase() === name.toLowerCase()
+        );
+
+        if (exists) {
+            message.textContent = text[language].duplicate;
+            return;
+        }
+
+        const id = "custom-" + Date.now();
+
+        customExercises.push({
+            id:id,
+            name:name,
+            level:level,
+            category:category,
+            description: language === "en"
+                ? "A custom exercise added by you."
+                : "تمرين مخصص قمت بإضافته."
+        });
+
+        saveData();
+
+        document.getElementById("customName").value = "";
+
+        message.textContent = text[language].added;
+
+        renderExercises();
+
+    }
+
+
+    // Language
+    function applyLanguage() {
+
+        const t = text[language];
+
+        document.documentElement.lang = language;
+
+        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+        document.getElementById("languageButton").textContent =
+            language === "en" ? "🇸🇦العربية" : "English";
+
+        document.getElementById("pageTitle").textContent = t.title;
+        document.getElementById("subtitle").textContent = t.subtitle;
+
+        document.getElementById("totalLabel").textContent = t.total;
+        document.getElementById("selectedLabel").textContent = t.selected;
+
+        document.getElementById("libraryTab").textContent = t.library;
+        document.getElementById("myTab").textContent = t.my;
+
+        document.getElementById("searchInput").placeholder = t.search;
+
+        document.getElementById("levelFilter").options[0].text = t.allLevels;
+        document.getElementById("categoryFilter").options[0].text = t.allCategories;
+
+        document.getElementById("customTitle").textContent = t.customTitle;
+        document.getElementById("customDescription").textContent = t.customDescription;
+        document.getElementById("customName").placeholder = t.namePlaceholder;
+        document.getElementById("addCustomButton").textContent = t.add;
+
+        document.getElementById("levelFilter").options[1].text = t.beginner;
+        document.getElementById("levelFilter").options[2].text = t.novice;
+        document.getElementById("levelFilter").options[3].text = t.intermediate;
+        document.getElementById("levelFilter").options[4].text = t.advanced;
+        document.getElementById("levelFilter").options[5].text = t.expert;
+
+        document.getElementById("categoryFilter").options[1].text = t.strength;
+        document.getElementById("categoryFilter").options[2].text = t.core;
+        document.getElementById("categoryFilter").options[3].text = t.legs;
+        document.getElementById("categoryFilter").options[4].text = t.skills;
+        document.getElementById("categoryFilter").options[5].text = t.flexibility;
+
+        const customLevel = document.getElementById("customLevel");
+
+        customLevel.options[0].text = t.beginner;
+        customLevel.options[1].text = t.novice;
+        customLevel.options[2].text = t.intermediate;
+        customLevel.options[3].text = t.advanced;
+        customLevel.options[4].text = t.expert;
+
+        const customCategory = document.getElementById("customCategory");
+
+        customCategory.options[0].text = t.strength;
+        customCategory.options[1].text = t.core;
+        customCategory.options[2].text = t.legs;
+        customCategory.options[3].text = t.skills;
+        customCategory.options[4].text = t.flexibility;
+
+        updateMenuLanguage();
+
+        if (currentExerciseId) {
+            const item = getAllExercises().find(exercise => exercise.id === currentExerciseId);
+            if (item) {
+                document.getElementById("detailLevel").textContent =
+                    t.level + ": " + getLevelName(item.level);
+
+                document.getElementById("detailCategory").textContent =
+                    t.category + ": " + getCategoryName(item.category);
+
+                document.getElementById("detailDescription").textContent =
+                    language === "ar"
+                        ? "تمرين لمساعدتك على تطوير القوة والتحكم في الجسم."
+                        : item.description;
+
+                updateDetailButton();
+            }
+        }
+
+        renderExercises();
+
+    }
+
+
+    function toggleLanguage() {
+
+        language = language === "en" ? "ar" : "en";
+
+        localStorage.setItem("skateLanguage", language);
+
+        applyLanguage();
+
+    }
+
+
+    // Initial Load
+    applyLanguage();
+
+    changeTab("library");
+
+</script>
+
+</body>
+</html>

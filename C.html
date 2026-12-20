@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges - MOTIVA</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation Menu -->
+    <div id="navigationWrapper" style="display:flex; justify-content:flex-end; margin-bottom:20px; position:relative; z-index:100;">
+
+        <div id="navigationInner" style="display:flex; flex-direction:column; align-items:flex-end; width:100%;">
+
+            <button onclick="toggleMenu()" id="menuButton"
+                style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; border-radius:8px; font-size:15px; cursor:pointer;">
+                ☰ Pages
+            </button>
+
+            <div id="navigationMenu"
+                style="display:none; width:100%; box-sizing:border-box; background:#1b242d; border:1px solid #34424d; border-radius:10px; margin-top:8px; overflow:hidden;">
+
+                <a href="index.html" class="navLink" data-page="home"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Home
+                </a>
+
+                <a href="ST.html" class="navLink" data-page="skateHome"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Skate - Home
+                </a>
+
+                <a href="MT.html" class="navLink" data-page="skills"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Skate - My Skills
+                </a>
+
+                <a href="C.html" class="navLink" data-page="challenges"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Skate - Challenges
+                </a>
+
+                <a href="SE.html" class="navLink" data-page="sessions"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Skate - Sessions
+                </a>
+
+                <a href="SP.html" class="navLink" data-page="speed"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Skate - Speed
+                </a>
+
+                <a href="STA.html" class="navLink" data-page="statistics"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Skate - Statistics
+                </a>
+
+                <a href="CA.html" class="navLink" data-page="calisthenics"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Calisthenics - Home
+                </a>
+
+                <a href="E.html" class="navLink" data-page="exercises"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Calisthenics - Exercise Library
+                </a>
+
+                <a href="ME.html" class="navLink" data-page="myExercises"
+                    style="display:block; padding:12px; color:white; text-decoration:none;">
+                    Calisthenics - My Exercises
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦 العربية
+        </button>
+
+    </div>
+
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:30px;">
+
+        <h1 id="pageTitle" style="margin:0; color:#00e5ff;">
+            🏆 Challenges
+        </h1>
+
+        <p id="pageSubtitle" style="color:#9baab5; margin-top:8px;">
+            Complete challenges and improve your skating!
+        </p>
+
+    </header>
+
+
+    <!-- My Goal -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:20px;">
+
+        <h2 id="goalTitle" style="color:#00e5ff; margin-top:0;">
+            🎯 My Goal
+        </h2>
+
+        <p id="goalDescription" style="color:#aab7c2;">
+            Choose a skill you want to improve.
+        </p>
+
+        <label id="goalLabel" for="goalSelect" style="display:block; margin-bottom:8px;">
+            Choose your goal:
+        </label>
+
+        <select id="goalSelect" onchange="changeGoal()"
+            style="width:100%; padding:12px; background:#101418; color:white; border:1px solid #34424d; border-radius:8px; font-size:15px; margin-bottom:18px;">
+        </select>
+
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <strong id="goalProgressLabel">My Progress</strong>
+            <strong id="goalPercentage" style="color:#00e5ff;">0%</strong>
+        </div>
+
+        <input type="range" id="goalSlider" min="0" max="100" value="0"
+            oninput="updateGoalProgress()"
+            style="width:100%; accent-color:#00e5ff; cursor:pointer;">
+
+        <div style="height:10px; background:#34424d; border-radius:10px; overflow:hidden; margin-top:10px;">
+            <div id="goalProgressBar"
+                style="width:0%; height:100%; background:#00e5ff; border-radius:10px; transition:width 0.2s;">
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Challenges -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+
+            <h2 id="challengesTitle" style="color:#00e5ff; margin:0;">
+                🏆 Challenges
+            </h2>
+
+            <button onclick="refreshChallenges()" id="refreshButton"
+                style="background:#00e5ff; color:#101418; border:none; padding:9px 14px; border-radius:8px; font-weight:bold; cursor:pointer;">
+                Refresh
+            </button>
+
+        </div>
+
+        <div id="challengeList"></div>
+
+    </div>
+
+
+    <script>
+
+        // =====================================
+        // LANGUAGE
+        // =====================================
+
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        const translations = {
+
+            en: {
+                menuButton: "☰ Pages",
+                title: "🏆 Challenges",
+                subtitle: "Complete challenges and improve your skating!",
+                goalTitle: "🎯 My Goal",
+                goalDescription: "Choose a skill you want to improve.",
+                goalLabel: "Choose your goal:",
+                chooseSkill: "Choose a skill",
+                goalProgress: "My Progress",
+                challengesTitle: "🏆 Challenges",
+                refresh: "Refresh",
+                completed: "Completed",
+                inProgress: "In Progress",
+                progress: "Progress",
+
+                challenges: [
+                    {
+                        name: "First Trick",
+                        description: "Add your first skill to your tracker."
+                    },
+                    {
+                        name: "Trick Collector",
+                        description: "Add 10 different skills."
+                    },
+                    {
+                        name: "Getting Better",
+                        description: "Reach Advanced level in 5 skills."
+                    },
+                    {
+                        name: "Skate Master",
+                        description: "Master 5 skills."
+                    },
+                    {
+                        name: "Favorite Skater",
+                        description: "Add 5 skills to your favorites."
+                    },
+                    {
+                        name: "Perfect Ten",
+                        description: "Master 10 skills."
+                    }
+                ],
+
+                menu: {
+                    home: "Home",
+                    skateHome: "Skate - Home",
+                    skills: "Skate - My Skills",
+                    challenges: "Skate - Challenges",
+                    sessions: "Skate - Sessions",
+                    speed: "Skate - Speed",
+                    statistics: "Skate - Statistics",
+                    calisthenics: "Calisthenics - Home",
+                    exercises: "Calisthenics - Exercise Library",
+                    myExercises: "Calisthenics - My Exercises"
+                }
+            },
+
+
+            ar: {
+                menuButton: "☰ الصفحات",
+                title: "🏆 التحديات",
+                subtitle: "أكمل التحديات وطوّر مهاراتك في السكيت!",
+                goalTitle: "🎯 هدفي",
+                goalDescription: "اختر المهارة التي تريد تطويرها.",
+                goalLabel: "اختر هدفك:",
+                chooseSkill: "اختر مهارة",
+                goalProgress: "تقدمي",
+                challengesTitle: "🏆 التحديات",
+                refresh: "تحديث",
+                completed: "مكتمل",
+                inProgress: "قيد التقدم",
+                progress: "التقدم",
+
+                challenges: [
+                    {
+                        name: "أول مهارة",
+                        description: "أضف أول مهارة إلى متتبعك."
+                    },
+                    {
+                        name: "جامع المهارات",
+                        description: "أضف 10 مهارات مختلفة."
+                    },
+                    {
+                        name: "في تطور",
+                        description: "وصل إلى مستوى Advanced في 5 مهارات."
+                    },
+                    {
+                        name: "محترف السكيت",
+                        description: "أتقن 5 مهارات."
+                    },
+                    {
+                        name: "المتزلج المفضل",
+                        description: "أضف 5 مهارات إلى المفضلة."
+                    },
+                    {
+                        name: "العشرة الكاملة",
+                        description: "أتقن 10 مهارات."
+                    }
+                ],
+
+                menu: {
+                    home: "الرئيسية",
+                    skateHome: "السكيت - الرئيسية",
+                    skills: "السكيت - مهاراتي",
+                    challenges: "السكيت - التحديات",
+                    sessions: "السكيت - الجلسات",
+                    speed: "السكيت - السرعة",
+                    statistics: "السكيت - الإحصائيات",
+                    calisthenics: "الكاليستانيكس - الرئيسية",
+                    exercises: "الكاليستانيكس - مكتبة التمارين",
+                    myExercises: "الكاليستانيكس - تماريني"
+                }
+            }
+
+        };
+
+
+        // =====================================
+        // DEFAULT TRICK OPTIONS
+        // =====================================
+
+        let defaultOptions = [
+            "Stand",
+            "Move Forward",
+            "Move Backward",
+            "One leg forward",
+            "One leg backward",
+            "One wheel forward",
+            "One wheel backward",
+            "One leg one wheel forward",
+            "One leg one wheel backward",
+            "Small jump",
+            "High jump",
+            "Spin"
+        ];
+
+
+        let tricks = [];
+        let trickOptions = [];
+
+
+        try {
+            tricks = JSON.parse(localStorage.getItem("tricks")) || [];
+        } catch (error) {
+            tricks = [];
+        }
+
+
+        try {
+            trickOptions = JSON.parse(localStorage.getItem("trickOptions")) || defaultOptions;
+        } catch (error) {
+            trickOptions = defaultOptions;
+        }
+
+
+        let savedGoal = {};
+
+        try {
+            savedGoal = JSON.parse(localStorage.getItem("skateGoal")) || {};
+        } catch (error) {
+            savedGoal = {};
+        }
+
+
+        let goal = {
+            name: savedGoal.name || "",
+            progress: Number(savedGoal.progress) || 0
+        };
+
+
+        // =====================================
+        // NAVIGATION
+        // =====================================
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+
+        }
+
+
+        function updateMenuLanguage() {
+
+            const isArabic = language === "ar";
+            const t = translations[language];
+
+            document.getElementById("navigationWrapper").style.justifyContent =
+    "flex-start";
+
+document.getElementById("navigationInner").style.alignItems =
+    "flex-start";
+
+            document.getElementById("menuButton").textContent = t.menuButton;
+
+            document.getElementById("navigationMenu").style.direction =
+                isArabic ? "rtl" : "ltr";
+
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                const page = link.dataset.page;
+
+                link.textContent = t.menu[page];
+
+                if (page === "challenges") {
+
+                    link.style.color = "#00e5ff";
+                    link.style.background = "#263943";
+                    link.style.fontWeight = "bold";
+
+                } else {
+
+                    link.style.color = "white";
+                    link.style.background = "transparent";
+                    link.style.fontWeight = "normal";
+
+                }
+
+            });
+
+        }
+
+
+        document.addEventListener("click", function(event) {
+
+            const menu = document.getElementById("navigationMenu");
+            const button = document.getElementById("menuButton");
+
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.style.display = "none";
+            }
+
+        });
+
+
+        // =====================================
+        // APPLY LANGUAGE
+        // =====================================
+
+        function applyLanguage() {
+
+            const t = translations[language];
+
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+
+            document.getElementById("languageButton").textContent =
+                language === "en" ? "🇸🇦 العربية" : "🇬🇧 English";
+
+
+            document.getElementById("pageTitle").textContent = t.title;
+
+            document.getElementById("pageSubtitle").textContent = t.subtitle;
+
+            document.getElementById("goalTitle").textContent = t.goalTitle;
+
+            document.getElementById("goalDescription").textContent = t.goalDescription;
+
+            document.getElementById("goalLabel").textContent = t.goalLabel;
+
+            document.getElementById("goalProgressLabel").textContent = t.goalProgress;
+
+            document.getElementById("challengesTitle").textContent = t.challengesTitle;
+
+            document.getElementById("refreshButton").textContent = "↻ " + t.refresh;
+
+
+            updateMenuLanguage();
+
+            renderGoalOptions();
+
+            renderGoalProgress();
+
+            renderChallenges();
+
+        }
+
+
+        // =====================================
+        // TOGGLE LANGUAGE
+        // =====================================
+
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+
+        }
+
+
+        // =====================================
+        // LOAD DATA
+        // =====================================
+
+        function loadData() {
+
+            try {
+
+                tricks = JSON.parse(localStorage.getItem("tricks")) || [];
+
+                if (!Array.isArray(tricks)) {
+                    tricks = [];
+                }
+
+            } catch (error) {
+
+                tricks = [];
+
+            }
+
+
+            try {
+
+                trickOptions = JSON.parse(localStorage.getItem("trickOptions")) || defaultOptions;
+
+                if (!Array.isArray(trickOptions)) {
+                    trickOptions = defaultOptions;
+                }
+
+            } catch (error) {
+
+                trickOptions = defaultOptions;
+
+            }
+
+        }
+
+
+        // =====================================
+        // GOAL OPTIONS
+        // =====================================
+
+        function renderGoalOptions() {
+
+            const select = document.getElementById("goalSelect");
+
+            const t = translations[language];
+
+            select.innerHTML = "";
+
+
+            const placeholder = document.createElement("option");
+
+            placeholder.value = "";
+
+            placeholder.textContent = t.chooseSkill;
+
+            select.appendChild(placeholder);
+
+
+            trickOptions.forEach(option => {
+
+                const item = document.createElement("option");
+
+                item.value = option;
+
+                item.textContent = option;
+
+                select.appendChild(item);
+
+            });
+
+
+            if (goal.name && trickOptions.includes(goal.name)) {
+
+                select.value = goal.name;
+
+            } else {
+
+                goal.name = "";
+
+                select.value = "";
+
+            }
+
+        }
+
+
+        // =====================================
+        // CHANGE GOAL
+        // =====================================
+
+        function changeGoal() {
+
+            const select = document.getElementById("goalSelect");
+
+            goal.name = select.value;
+
+            goal.progress = 0;
+
+            saveGoal();
+
+            renderGoalProgress();
+
+        }
+
+
+        // =====================================
+        // UPDATE GOAL PROGRESS
+        // =====================================
+
+        function updateGoalProgress() {
+
+            goal.progress = Number(document.getElementById("goalSlider").value);
+
+            saveGoal();
+
+            renderGoalProgress();
+
+        }
+
+
+        // =====================================
+        // SAVE GOAL
+        // =====================================
+
+        function saveGoal() {
+
+            localStorage.setItem("skateGoal", JSON.stringify(goal));
+
+        }
+
+
+        // =====================================
+        // RENDER GOAL PROGRESS
+        // =====================================
+
+        function renderGoalProgress() {
+
+            const slider = document.getElementById("goalSlider");
+
+            const percentage = document.getElementById("goalPercentage");
+
+            const bar = document.getElementById("goalProgressBar");
+
+
+            slider.value = goal.progress;
+
+            percentage.textContent = goal.progress + "%";
+
+            bar.style.width = goal.progress + "%";
+
+
+            slider.disabled = !goal.name;
+
+            slider.style.opacity = goal.name ? "1" : "0.4";
+
+        }
+
+
+        // =====================================
+        // GET SKILL PROGRESS
+        // =====================================
+
+        function getProgress(trick) {
+
+            if (trick.progress === undefined || trick.progress === null) {
+
+                return trick.level === "Mastered" ? 100 : 0;
+
+            }
+
+            return Math.max(0, Math.min(100, Number(trick.progress) || 0));
+
+        }
+
+
+        // =====================================
+        // CALCULATE CHALLENGES
+        // =====================================
+
+        function getChallengeValues() {
+
+            const total = tricks.length;
+
+
+            const advanced = tricks.filter(trick =>
+                ["Advanced", "Mastered"].includes(trick.level) ||
+                getProgress(trick) >= 50
+            ).length;
+
+
+            const mastered = tricks.filter(trick =>
+                trick.level === "Mastered" || getProgress(trick) === 100
+            ).length;
+
+
+            const favorites = tricks.filter(trick =>
+                trick.favorite === true
+            ).length;
+
+
+            return [
+                { current: total, target: 1 },
+                { current: total, target: 10 },
+                { current: advanced, target: 5 },
+                { current: mastered, target: 5 },
+                { current: favorites, target: 5 },
+                { current: mastered, target: 10 }
+            ];
+
+        }
+
+
+        // =====================================
+        // RENDER CHALLENGES
+        // =====================================
+
+        function renderChallenges() {
+
+            const list = document.getElementById("challengeList");
+
+            const t = translations[language];
+
+            const values = getChallengeValues();
+
+            list.innerHTML = "";
+
+
+            t.challenges.forEach((challenge, index) => {
+
+                const current = values[index].current;
+
+                const target = values[index].target;
+
+                const completed = current >= target;
+
+
+                const progress = Math.min(
+                    100,
+                    Math.round((current / target) * 100)
+                );
+
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    background:#101418;
+                    border:1px solid ${completed ? "#35c878" : "#34424d"};
+                    border-radius:10px;
+                    padding:15px;
+                    margin-bottom:13px;
+                `;
+
+
+                const header = document.createElement("div");
+
+                header.style.cssText = `
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:10px;
+                    flex-wrap:wrap;
+                    margin-bottom:8px;
+                `;
+
+
+                const name = document.createElement("strong");
+
+                name.textContent = challenge.name;
+
+                name.style.color = completed ? "#58df91" : "#00e5ff";
+
+
+                const status = document.createElement("span");
+
+                status.textContent = completed
+                    ? "✓ " + t.completed
+                    : t.inProgress;
+
+                status.style.cssText = `
+                    color:${completed ? "#58df91" : "#00e5ff"};
+                    font-size:12px;
+                    background:${completed ? "#183a2a" : "#18313a"};
+                    padding:5px 9px;
+                    border-radius:20px;
+                `;
+
+
+                header.appendChild(name);
+
+                header.appendChild(status);
+
+
+                const description = document.createElement("p");
+
+                description.textContent = challenge.description;
+
+                description.style.cssText = `
+                    color:#aab7c2;
+                    font-size:14px;
+                    margin:8px 0 13px;
+                    line-height:1.5;
+                `;
+
+
+                const progressInfo = document.createElement("div");
+
+                progressInfo.style.cssText = `
+                    display:flex;
+                    justify-content:space-between;
+                    font-size:13px;
+                    margin-bottom:7px;
+                `;
+
+
+                const progressText = document.createElement("span");
+
+                progressText.textContent = t.progress;
+
+
+                const count = document.createElement("span");
+
+                count.textContent = current + " / " + target;
+
+                count.style.color = completed ? "#58df91" : "#00e5ff";
+
+
+                progressInfo.appendChild(progressText);
+
+                progressInfo.appendChild(count);
+
+
+                const progressBackground = document.createElement("div");
+
+                progressBackground.style.cssText = `
+                    height:8px;
+                    background:#34424d;
+                    border-radius:10px;
+                    overflow:hidden;
+                `;
+
+
+                const progressBar = document.createElement("div");
+
+                progressBar.style.cssText = `
+                    width:${progress}%;
+                    height:100%;
+                    background:${completed ? "#35c878" : "#00e5ff"};
+                    border-radius:10px;
+                    transition:width 0.3s;
+                `;
+
+
+                progressBackground.appendChild(progressBar);
+
+
+                card.appendChild(header);
+
+                card.appendChild(description);
+
+                card.appendChild(progressInfo);
+
+                card.appendChild(progressBackground);
+
+                list.appendChild(card);
+
+            });
+
+        }
+
+
+        // =====================================
+        // REFRESH CHALLENGES
+        // =====================================
+
+        function refreshChallenges() {
+
+            loadData();
+
+            renderGoalOptions();
+
+            renderGoalProgress();
+
+            renderChallenges();
+
+        }
+
+
+        // =====================================
+        // INITIAL LOAD
+        // =====================================
+
+        loadData();
+
+        applyLanguage();
+
+        updateMenuLanguage();
+
+    </script>
+
+</body>
+</html>

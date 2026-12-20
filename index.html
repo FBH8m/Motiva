@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTIVA</title>
+</head>
+
+<body style="
+    background: #101418;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    margin: 0;
+">
+
+    <!-- Header -->
+    <header style="
+        text-align: center;
+        padding: 25px 10px 30px;
+    ">
+
+        <h1 id="siteName" style="
+            color: #00e5ff;
+            font-size: 42px;
+            letter-spacing: 4px;
+            margin: 0;
+        ">
+            MOTIVA
+        </h1>
+
+        <p id="brandSubtitle" style="
+            color: #00e5ff;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+            font-weight: bold;
+        ">
+            Improve your lifestyle.
+        </p>
+
+        <p id="subtitle" style="
+            color: #b0bec5;
+            font-size: 16px;
+            margin-top: 25px;
+        ">
+            Choose your journey.
+        </p>
+
+        <!-- Language Button -->
+     <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            العربية
+        </button>
+
+    </header>
+
+
+    <!-- Skate Tracker Card -->
+    <section style="
+        background: #1b242d;
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 22px;
+        overflow: hidden;
+    ">
+
+        <img
+            src="https://images.unsplash.com/photo-1563041093-e368d3b07113?auto=format&fit=crop&w=1000&q=85"
+            alt="Skating"
+            style="
+                width: 100%;
+                height: 190px;
+                object-fit: cover;
+                border-radius: 12px;
+            "
+        >
+
+        <h2 id="skateTitle" style="
+            color: white;
+            font-size: 23px;
+            margin: 18px 0 8px;
+        ">
+            SKATE TRACKER
+        </h2>
+
+        <p id="skateDescription" style="
+            color: #aab7c4;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        ">
+            Track your skills challenges, sessions and progress.
+        </p>
+
+        <a href="ST.html" id="skateButton" style="
+            display: block;
+            background: #00e5ff;
+            color: #101418;
+            text-decoration: none;
+            text-align: center;
+            padding: 13px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 15px;
+        ">
+            Explore Skate →
+        </a>
+
+    </section>
+
+
+    <!-- Calisthenics Card -->
+    <section style="
+        background: #1b242d;
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    ">
+
+        <img
+            src="https://images.unsplash.com/photo-1758521959675-5874879f3977?auto=format&fit=crop&w=1000&q=85"
+            alt="Calisthenics"
+            style="
+                width: 100%;
+                height: 190px;
+                object-fit: cover;
+                border-radius: 12px;
+            "
+        >
+
+        <h2 id="calisthenicsTitle" style="
+            color: white;
+            font-size: 23px;
+            margin: 18px 0 8px;
+        ">
+            CALISTHENICS
+        </h2>
+
+        <p id="calisthenicsDescription" style="
+            color: #aab7c4;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        ">
+            Explore exercises, set goals and track your training.
+        </p>
+
+        <a href="CA.html" id="calisthenicsButton" style="
+            display: block;
+            background: #00e5ff;
+            color: #101418;
+            text-decoration: none;
+            text-align: center;
+            padding: 13px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 15px;
+        ">
+            Explore Calisthenics →
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer style="
+        text-align: center;
+        padding: 15px 0 25px;
+    ">
+
+        <p id="footerText" style="
+            color: #687784;
+            font-size: 12px;
+            letter-spacing: 1px;
+        ">
+            MOTIVA · Your progress starts here.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        function updateLanguage() {
+
+            document.documentElement.lang = language;
+
+            if (language === "ar") {
+
+                document.getElementById("siteName").textContent =
+                    "موتيفا";
+
+                document.getElementById("siteName").style.letterSpacing =
+                    "0px";
+
+                document.getElementById("brandSubtitle").textContent =
+                    "طوّر أسلوب حياتك.";
+
+                document.getElementById("brandSubtitle").style.letterSpacing =
+                    "0px";
+
+                document.getElementById("footerText").textContent =
+                    "موتيفا · رحلتك نحو التطور تبدأ هنا.";
+
+                document.getElementById("footerText").style.letterSpacing =
+                    "0px";
+
+                document.getElementById("subtitle").textContent =
+                    "اختر رحلتك.";
+
+                document.getElementById("skateTitle").textContent =
+                    "تتبع التزلج";
+
+                document.getElementById("skateDescription").textContent =
+                    "تابع مهاراتك وتحدياتك وجلساتك وتطورك.";
+
+                document.getElementById("skateButton").textContent =
+                    "استكشف التزلج ←";
+
+                document.getElementById("calisthenicsTitle").textContent =
+                    "كاليستنكس";
+
+                document.getElementById("calisthenicsDescription").textContent =
+                    "استكشف التمارين وحدد أهدافك وتابع تدريباتك.";
+
+                document.getElementById("calisthenicsButton").textContent =
+                    "استكشف الكاليستنكس ←";
+
+                document.getElementById("languageButton").textContent =
+                    "English";
+
+                document.body.style.direction = "rtl";
+
+            } else {
+
+                document.getElementById("siteName").textContent =
+                    "MOTIVA";
+
+                document.getElementById("siteName").style.letterSpacing =
+                    "4px";
+
+                document.getElementById("brandSubtitle").textContent =
+                    "Improve your lifestyle.";
+
+                document.getElementById("brandSubtitle").style.letterSpacing =
+                    "3px";
+
+                document.getElementById("footerText").textContent =
+                    "MOTIVA · Your progress starts here.";
+
+                document.getElementById("footerText").style.letterSpacing =
+                    "1px";
+
+                document.getElementById("subtitle").textContent =
+                    "Choose your journey.";
+
+                document.getElementById("skateTitle").textContent =
+                    "SKATE TRACKER";
+
+                document.getElementById("skateDescription").textContent =
+                    "Track your skills, challenges, sessions and progress.";
+
+                document.getElementById("skateButton").textContent =
+                    "Explore Skate →";
+
+                document.getElementById("calisthenicsTitle").textContent =
+                    "CALISTHENICS";
+
+                document.getElementById("calisthenicsDescription").textContent =
+                    "Explore exercises, set goals and track your training.";
+
+                document.getElementById("calisthenicsButton").textContent =
+                    "Explore Calisthenics →";
+
+                document.getElementById("languageButton").textContent =
+                    "🇸🇦العربية";
+
+                document.body.style.direction = "ltr";
+
+            }
+
+        }
+
+
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            updateLanguage();
+
+        }
+
+
+        updateLanguage();
+
+    </script>
+
+</body>
+</html>

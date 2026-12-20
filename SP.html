@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed - MOTIVA</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation Menu -->
+    <div id="navigationWrapper" style="display:flex; justify-content:flex-start; margin-bottom:20px; position:relative; z-index:100;">
+        <div id="navigationInner" style="display:flex; flex-direction:column; align-items:flex-start; width:100%;">
+
+            <button onclick="toggleMenu()" id="menuButton"
+                style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; border-radius:8px; font-size:15px; cursor:pointer;">
+                ☰ Pages
+            </button>
+
+            <div id="navigationMenu"
+                style="display:none; width:250px; max-width:calc(100vw - 60px); box-sizing:border-box; background:#1b242d; border:1px solid #394650; border-radius:16px; margin-top:8px; padding:8px; overflow:hidden;">
+
+                <a href="index.html" class="navLink" data-page="home"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Home</a>
+
+                <a href="ST.html" class="navLink" data-page="skateHome"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Home</a>
+
+                <a href="MT.html" class="navLink" data-page="skills"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - My Skills</a>
+
+                <a href="C.html" class="navLink" data-page="challenges"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Challenges</a>
+
+                <a href="SE.html" class="navLink" data-page="sessions"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Sessions</a>
+
+                <a href="SP.html" class="navLink" data-page="speed"
+                    style="display:block; color:#00e5ff; background:#293640; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:bold;">Skate - Speed</a>
+
+                <a href="STA.html" class="navLink" data-page="statistics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Statistics</a>
+
+                <a href="CA.html" class="navLink" data-page="calisthenics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Calisthenics - Home</a>
+
+                <a href="E.html" class="navLink" data-page="exercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Calisthenics - Exercise Library</a>
+
+                <a href="ME.html" class="navLink" data-page="myExercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Calisthenics - My Exercises</a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦 العربية
+        </button>
+
+    </div>
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:30px;">
+        <h1 id="pageTitle" style="margin:0; color:#00e5ff;">⚡ Speed Tracker</h1>
+        <p id="pageSubtitle" style="color:#9baab5; margin-top:8px;">Track your skating speed and progress!</p>
+    </header>
+
+    <!-- Statistics -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:22px;">
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="bestLabel" style="color:#aab7c2; font-size:13px;">Personal Best</div>
+            <h2 id="bestSpeed" style="color:#00e5ff; margin:10px 0 0;">0 km/h</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="averageLabel" style="color:#aab7c2; font-size:13px;">Average Speed</div>
+            <h2 id="averageSpeed" style="color:#00e5ff; margin:10px 0 0;">0 km/h</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="recordsLabel" style="color:#aab7c2; font-size:13px;">Total Records</div>
+            <h2 id="totalRecords" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Add Speed Record -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:22px;">
+
+        <h2 id="addTitle" style="color:#00e5ff; margin-top:0;">➕ Add Speed Record</h2>
+
+        <label id="speedLabel" for="speedInput" style="display:block; margin-bottom:7px;">Speed (km/h)</label>
+
+        <input id="speedInput" type="number" min="0.1" max="200" step="0.1" placeholder="Enter speed"
+            style="width:100%; box-sizing:border-box; padding:12px; background:#101418; color:white; border:1px solid #34424d; border-radius:8px; font-size:15px; margin-bottom:15px;">
+
+        <label id="dateLabel" for="dateInput" style="display:block; margin-bottom:7px;">Date</label>
+
+        <input id="dateInput" type="date"
+            style="width:100%; box-sizing:border-box; padding:12px; background:#101418; color:white; border:1px solid #34424d; border-radius:8px; font-size:15px; margin-bottom:15px;">
+
+        <label id="locationLabel" for="locationInput" style="display:block; margin-bottom:7px;">Location (Optional)</label>
+
+        <input id="locationInput" type="text" placeholder="Where did you skate?"
+            style="width:100%; box-sizing:border-box; padding:12px; background:#101418; color:white; border:1px solid #34424d; border-radius:8px; font-size:15px; margin-bottom:15px;">
+
+        <label id="notesLabel" for="notesInput" style="display:block; margin-bottom:7px;">Notes (Optional)</label>
+
+        <textarea id="notesInput" rows="3" placeholder="Add some notes..."
+            style="width:100%; box-sizing:border-box; padding:12px; background:#101418; color:white; border:1px solid #34424d; border-radius:8px; font-size:15px; margin-bottom:15px; resize:vertical;"></textarea>
+
+        <button onclick="addSpeedRecord()" id="addButton"
+            style="width:100%; background:#00e5ff; color:#101418; border:none; padding:13px; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer;">
+            + Add Record
+        </button>
+
+        <p id="errorMessage" style="color:#ff6464; font-size:13px; display:none; margin-bottom:0;"></p>
+
+    </div>
+
+    <!-- Speed History -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <h2 id="historyTitle" style="color:#00e5ff; margin:0;">📋 Speed History</h2>
+        </div>
+
+        <div id="speedHistory"></div>
+
+    </div>
+
+    <!-- Delete Modal -->
+    <div id="deleteModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; justify-content:center; align-items:center; padding:20px;">
+
+        <div style="background:#1b242d; padding:22px; border-radius:12px; width:100%; max-width:320px; text-align:center;">
+
+            <h3 id="deleteTitle" style="color:#00e5ff; margin-top:0;">Delete Record?</h3>
+
+            <p id="deleteDescription" style="color:#aab7c2;">Are you sure you want to delete this record?</p>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+
+                <button onclick="closeDeleteModal()" id="cancelDelete"
+                    style="flex:1; padding:11px; background:#34424d; color:white; border:none; border-radius:8px; cursor:pointer;">
+                    Cancel
+                </button>
+
+                <button onclick="confirmDelete()" id="confirmDeleteButton"
+                    style="flex:1; padding:11px; background:#00e5ff; color:#101418; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
+                    Delete
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Language
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        const translations = {
+            en: {
+                title: "⚡ Speed Tracker",
+                subtitle: "Track your skating speed and progress!",
+                best: "Personal Best",
+                average: "Average Speed",
+                records: "Total Records",
+                addTitle: "➕ Add Speed Record",
+                speed: "Speed (km/h)",
+                speedPlaceholder: "Enter speed",
+                date: "Date",
+                location: "Location (Optional)",
+                locationPlaceholder: "Where did you skate?",
+                notes: "Notes (Optional)",
+                notesPlaceholder: "Add some notes...",
+                addButton: "+ Add Record",
+                history: "📋 Speed History",
+                empty: "No speed records yet. Add your first record!",
+                delete: "Delete",
+                deleteTitle: "Delete Record?",
+                deleteDescription: "Are you sure you want to delete this record?",
+                cancel: "Cancel",
+                invalid: "Please enter a valid speed greater than 0 and no more than 200.",
+                invalidDate: "Please select a valid date that is not in the future.",
+                deleted: "Record deleted.",
+
+                menuButton: "☰ Pages",
+
+                menu: {
+                    home: "Home",
+                    skateHome: "Skate - Home",
+                    skills: "Skate - My Skills",
+                    challenges: "Skate - Challenges",
+                    sessions: "Skate - Sessions",
+                    speed: "Skate - Speed",
+                    statistics: "Skate - Statistics",
+                    calisthenics: "Calisthenics - Home",
+                    exercises: "Calisthenics - Exercise Library",
+                    myExercises: "Calisthenics - My Exercises"
+                }
+            },
+
+            ar: {
+                title: "⚡ متتبع السرعة",
+                subtitle: "تابع سرعتك وتطورك في السكيت!",
+                best: "أفضل سرعة",
+                average: "متوسط السرعة",
+                records: "عدد السجلات",
+                addTitle: "➕ إضافة سجل سرعة",
+                speed: "السرعة (كم/س)",
+                speedPlaceholder: "أدخل السرعة",
+                date: "التاريخ",
+                location: "الموقع (اختياري)",
+                locationPlaceholder: "أين مارست السكيت؟",
+                notes: "ملاحظات (اختياري)",
+                notesPlaceholder: "أضف بعض الملاحظات...",
+                addButton: "+ إضافة سجل",
+                history: "📋 سجل السرعات",
+                empty: "لا توجد سجلات سرعة حتى الآن. أضف أول سجل!",
+                delete: "حذف",
+                deleteTitle: "حذف السجل؟",
+                deleteDescription: "هل أنت متأكد أنك تريد حذف هذا السجل؟",
+                cancel: "إلغاء",
+                invalid: "يرجى إدخال سرعة صحيحة أكبر من صفر ولا تتجاوز 200.",
+                invalidDate: "يرجى اختيار تاريخ صحيح ليس في المستقبل.",
+                deleted: "تم حذف السجل.",
+
+                menuButton: "☰ الصفحات",
+
+                menu: {
+                    home: "الرئيسية",
+                    skateHome: "السكيت - الرئيسية",
+                    skills: "السكيت - مهاراتي",
+                    challenges: "السكيت - التحديات",
+                    sessions: "السكيت - الجلسات",
+                    speed: "السكيت - السرعة",
+                    statistics: "السكيت - الإحصائيات",
+                    calisthenics: "الكاليستانيكس - الرئيسية",
+                    exercises: "الكاليستانيكس - مكتبة التمارين",
+                    myExercises: "الكاليستانيكس - تماريني"
+                }
+            }
+        };
+
+        // Local Date
+        function getLocalDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        // Load Records
+        let speedRecords = [];
+
+        try {
+            speedRecords = JSON.parse(localStorage.getItem("skateSpeedRecords")) || [];
+        } catch (error) {
+            speedRecords = [];
+        }
+
+        let deleteRecordId = null;
+
+        // Save Records
+        function saveRecords() {
+            localStorage.setItem("skateSpeedRecords", JSON.stringify(speedRecords));
+        }
+
+        // Navigation
+        function toggleMenu() {
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+        }
+
+        function updateMenuLanguage() {
+
+            const t = translations[language];
+
+            document.getElementById("navigationWrapper").style.justifyContent = "flex-start";
+
+            document.getElementById("navigationInner").style.alignItems = "flex-start";
+
+            document.getElementById("menuButton").textContent = t.menuButton;
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.direction = "ltr";
+            menu.style.textAlign = "left";
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                const page = link.dataset.page;
+
+                link.textContent = t.menu[page];
+                link.style.textAlign = "left";
+
+                if (page === "speed") {
+                    link.style.color = "#00e5ff";
+                    link.style.background = "#293640";
+                    link.style.fontWeight = "bold";
+                } else {
+                    link.style.color = "white";
+                    link.style.background = "transparent";
+                    link.style.fontWeight = "normal";
+                }
+
+            });
+        }
+
+        document.addEventListener("click", function(event) {
+
+            const menu = document.getElementById("navigationMenu");
+            const button = document.getElementById("menuButton");
+
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.style.display = "none";
+            }
+
+        });
+
+        // Apply Language
+        function applyLanguage() {
+
+            const t = translations[language];
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+            document.getElementById("languageButton").textContent =
+                language === "en" ? "🇸🇦العربية" : "English";
+
+            document.getElementById("pageTitle").textContent = t.title;
+            document.getElementById("pageSubtitle").textContent = t.subtitle;
+
+            document.getElementById("bestLabel").textContent = t.best;
+            document.getElementById("averageLabel").textContent = t.average;
+            document.getElementById("recordsLabel").textContent = t.records;
+
+            document.getElementById("addTitle").textContent = t.addTitle;
+            document.getElementById("speedLabel").textContent = t.speed;
+            document.getElementById("speedInput").placeholder = t.speedPlaceholder;
+            document.getElementById("dateLabel").textContent = t.date;
+            document.getElementById("locationLabel").textContent = t.location;
+            document.getElementById("locationInput").placeholder = t.locationPlaceholder;
+            document.getElementById("notesLabel").textContent = t.notes;
+            document.getElementById("notesInput").placeholder = t.notesPlaceholder;
+            document.getElementById("addButton").textContent = t.addButton;
+
+            document.getElementById("historyTitle").textContent = t.history;
+
+            document.getElementById("deleteTitle").textContent = t.deleteTitle;
+            document.getElementById("deleteDescription").textContent = t.deleteDescription;
+            document.getElementById("cancelDelete").textContent = t.cancel;
+            document.getElementById("confirmDeleteButton").textContent = t.delete;
+
+            updateMenuLanguage();
+            renderAll();
+        }
+
+        // Toggle Language
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+        }
+
+        // Add Speed Record
+        function addSpeedRecord() {
+
+            const speedInput = document.getElementById("speedInput");
+            const dateInput = document.getElementById("dateInput");
+            const locationInput = document.getElementById("locationInput");
+            const notesInput = document.getElementById("notesInput");
+            const error = document.getElementById("errorMessage");
+
+            const speed = Number(speedInput.value);
+            const date = dateInput.value;
+
+            error.style.display = "none";
+
+            if (!Number.isFinite(speed) || speed <= 0 || speed > 200) {
+                showError(translations[language].invalid);
+                return;
+            }
+
+            if (!date || date > getLocalDate()) {
+                showError(translations[language].invalidDate);
+                return;
+            }
+
+            const record = {
+                id: Date.now(),
+                date: date,
+                speed: speed,
+                location: locationInput.value.trim(),
+                notes: notesInput.value.trim()
+            };
+
+            speedRecords.push(record);
+
+            saveRecords();
+
+            speedInput.value = "";
+            locationInput.value = "";
+            notesInput.value = "";
+
+            renderAll();
+        }
+
+        // Show Error
+        function showError(message) {
+
+            const error = document.getElementById("errorMessage");
+
+            error.textContent = message;
+            error.style.display = "block";
+        }
+
+        // Update Statistics
+        function updateStatistics() {
+
+            const total = speedRecords.length;
+
+            const best = total
+                ? Math.max(...speedRecords.map(record => Number(record.speed) || 0))
+                : 0;
+
+            const average = total
+                ? speedRecords.reduce((sum, record) => sum + (Number(record.speed) || 0), 0) / total
+                : 0;
+
+            document.getElementById("bestSpeed").textContent =
+                best.toFixed(1) + " km/h";
+
+            document.getElementById("averageSpeed").textContent =
+                average.toFixed(1) + " km/h";
+
+            document.getElementById("totalRecords").textContent = total;
+        }
+
+        // Format Date
+        function formatDate(dateString) {
+
+            const parts = dateString.split("-");
+
+            if (language === "ar") {
+                return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+
+            return `${parts[1]}/${parts[2]}/${parts[0]}`;
+        }
+
+        // Render History
+        function renderHistory() {
+
+            const history = document.getElementById("speedHistory");
+            const t = translations[language];
+
+            history.innerHTML = "";
+
+            if (speedRecords.length === 0) {
+
+                const empty = document.createElement("p");
+
+                empty.textContent = t.empty;
+
+                empty.style.cssText = `
+                    color:#9baab5;
+                    text-align:center;
+                    padding:20px 5px;
+                    line-height:1.6;
+                `;
+
+                history.appendChild(empty);
+                return;
+            }
+
+            const sortedRecords = [...speedRecords].sort((a, b) => {
+                return b.date.localeCompare(a.date) || b.id - a.id;
+            });
+
+            sortedRecords.forEach(record => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    background:#101418;
+                    border:1px solid #34424d;
+                    border-radius:10px;
+                    padding:15px;
+                    margin-bottom:12px;
+                `;
+
+                const top = document.createElement("div");
+
+                top.style.cssText = `
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:10px;
+                    flex-wrap:wrap;
+                `;
+
+                const speed = document.createElement("strong");
+
+                speed.textContent = Number(record.speed).toFixed(1) + " km/h";
+
+                speed.style.cssText = `
+                    color:#00e5ff;
+                    font-size:21px;
+                `;
+
+                const date = document.createElement("span");
+
+                date.textContent = formatDate(record.date);
+
+                date.style.cssText = `
+                    color:#aab7c2;
+                    font-size:13px;
+                `;
+
+                top.appendChild(speed);
+                top.appendChild(date);
+
+                card.appendChild(top);
+
+                if (record.location) {
+
+                    const location = document.createElement("p");
+
+                    location.textContent =
+                        (language === "ar" ? "📍 الموقع: " : "📍 Location: ") +
+                        record.location;
+
+                    location.style.cssText = `
+                        color:#aab7c2;
+                        font-size:13px;
+                        margin:12px 0 0;
+                    `;
+
+                    card.appendChild(location);
+                }
+
+                if (record.notes) {
+
+                    const notes = document.createElement("p");
+
+                    notes.textContent =
+                        (language === "ar" ? "📝 ملاحظات: " : "📝 Notes: ") +
+                        record.notes;
+
+                    notes.style.cssText = `
+                        color:#aab7c2;
+                        font-size:13px;
+                        margin:8px 0 0;
+                        line-height:1.5;
+                    `;
+
+                    card.appendChild(notes);
+                }
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "🗑 " + t.delete;
+
+                deleteButton.style.cssText = `
+                    background:#00e5ff;
+                    color:#101418;
+                    border:none;
+                    padding:8px 12px;
+                    border-radius:7px;
+                    margin-top:13px;
+                    cursor:pointer;
+                    font-weight:bold;
+                `;
+
+                deleteButton.onclick = function() {
+                    openDeleteModal(record.id);
+                };
+
+                card.appendChild(deleteButton);
+
+                history.appendChild(card);
+
+            });
+        }
+
+        // Render All
+        function renderAll() {
+
+            updateStatistics();
+            renderHistory();
+        }
+
+        // Delete Modal
+        function openDeleteModal(id) {
+
+            deleteRecordId = id;
+
+            const modal = document.getElementById("deleteModal");
+
+            modal.style.display = "flex";
+        }
+
+        function closeDeleteModal() {
+
+            deleteRecordId = null;
+
+            document.getElementById("deleteModal").style.display = "none";
+        }
+
+        function confirmDelete() {
+
+            if (deleteRecordId === null) return;
+
+            speedRecords = speedRecords.filter(record =>
+                record.id !== deleteRecordId
+            );
+
+            saveRecords();
+
+            closeDeleteModal();
+            renderAll();
+        }
+
+        // Initial Load
+        document.getElementById("dateInput").value = getLocalDate();
+        document.getElementById("dateInput").max = getLocalDate();
+
+        applyLanguage();
+
+    </script>
+
+</body>
+</html>

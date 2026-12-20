@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Exercises - MOTIVA</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial,sans-serif; padding:20px; margin:0;">
+
+    <!-- Navigation -->
+    <div id="menuWrapper" style="position:relative; margin-bottom:25px; text-align:left;">
+
+        <button id="menuButton" onclick="toggleMenu()" style="
+            background:#1b242d;
+            color:#00e5ff;
+            padding:10px 15px;
+            font-size:15px;
+            font-weight:normal;
+            border:1px solid #00e5ff;
+            border-radius:8px;
+            cursor:pointer;
+        ">☰ Pages</button>
+
+        <div id="pagesMenu" style="
+            display:none;
+            width:100%;
+            box-sizing:border-box;
+            background:#1b242d;
+            border:1px solid #34424d;
+            border-radius:10px;
+            padding:0;
+            margin-top:8px;
+            overflow:hidden;
+        ">
+
+            <a href="index.html" class="navLink" data-page="home" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Home</a>
+            <a href="ST.html" class="navLink" data-page="skateHome" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Skate - Home</a>
+            <a href="MT.html" class="navLink" data-page="mySkills" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Skate - My Skills</a>
+            <a href="C.html" class="navLink" data-page="challenges" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Skate - Challenges</a>
+            <a href="SE.html" class="navLink" data-page="sessions" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Skate - Sessions</a>
+            <a href="SP.html" class="navLink" data-page="speed" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Skate - Speed</a>
+            <a href="STA.html" class="navLink" data-page="statistics" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Skate - Statistics</a>
+            <a href="CA.html" class="navLink" data-page="calisthenicsHome" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Calisthenics - Home</a>
+            <a href="E.html" class="navLink" data-page="exerciseLibrary" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Calisthenics - Exercise Library</a>
+            <a href="ME.html" class="navLink" data-page="myExercises" style="display:block;padding:12px;color:white;text-decoration:none;font-size:15px;">Calisthenics - My Exercises</a>
+
+        </div>
+    </div>
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦 العربية
+        </button>
+
+    </div>
+
+    <!-- Header -->
+    <div style="text-align:center; margin-bottom:25px;">
+
+        <h1 id="pageTitle" style="color:#00e5ff;font-size:30px;margin:10px 0;">
+            My Exercises
+        </h1>
+
+        <p id="pageSubtitle" style="color:#9baab5;font-size:14px;margin:0;">
+            Your personal exercise collection
+        </p>
+
+    </div>
+
+    <!-- Statistics -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:25px;">
+
+        <div style="background:#1b242d;padding:18px;border-radius:12px;text-align:center;border:1px solid #34424d;">
+
+            <div id="totalLabel" style="color:#9baab5;font-size:13px;">
+                Total Exercises
+            </div>
+
+            <div id="totalExercises" style="color:#00e5ff;font-size:28px;font-weight:bold;margin-top:8px;">0</div>
+
+        </div>
+
+        <div style="background:#1b242d;padding:18px;border-radius:12px;text-align:center;border:1px solid #34424d;">
+
+            <div id="completedLabel" style="color:#9baab5;font-size:13px;">
+                Completed
+            </div>
+
+            <div id="completedExercises" style="color:#00e5ff;font-size:28px;font-weight:bold;margin-top:8px;">0</div>
+
+        </div>
+
+    </div>
+
+    <!-- Add Exercises Button -->
+    <a id="libraryButton" href="Exercises.html" style="
+        display:block;
+        background:#00e5ff;
+        color:#101418;
+        text-align:center;
+        padding:14px;
+        border-radius:10px;
+        font-weight:bold;
+        text-decoration:none;
+        margin-bottom:25px;
+    ">+ Explore Exercise Library</a>
+
+    <!-- Exercises -->
+    <div id="exerciseList"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" style="
+        display:none;
+        background:#1b242d;
+        border:1px solid #34424d;
+        border-radius:12px;
+        padding:30px 20px;
+        text-align:center;
+        margin-top:15px;
+    ">
+
+        <h2 id="emptyTitle" style="color:#00e5ff;font-size:20px;">
+            No exercises yet
+        </h2>
+
+        <p id="emptyText" style="color:#9baab5;font-size:14px;line-height:1.7;">
+            Visit the Exercise Library and add exercises to your collection.
+        </p>
+
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" style="
+        display:none;
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.8);
+        z-index:1000;
+        padding:20px;
+        box-sizing:border-box;
+        align-items:center;
+        justify-content:center;
+    ">
+
+        <div style="
+            background:#1b242d;
+            border:1px solid #34424d;
+            border-radius:15px;
+            padding:20px;
+            width:100%;
+            max-width:420px;
+            max-height:85vh;
+            overflow-y:auto;
+            box-sizing:border-box;
+        ">
+
+            <h2 id="editTitle" style="color:#00e5ff;margin-top:0;">Edit Exercise</h2>
+
+            <label id="progressLabel" style="display:block;color:#9baab5;margin:15px 0 7px;">Progress (%)</label>
+
+            <input id="progressInput" type="number" min="0" max="100" placeholder="0 - 100" style="
+                width:100%;box-sizing:border-box;padding:12px;background:#101418;color:white;
+                border:1px solid #34424d;border-radius:8px;font-size:15px;
+            ">
+
+            <p id="editError" style="display:none;color:#ff7777;font-size:13px;margin:8px 0 0;"></p>
+
+            <label id="setsLabel" style="display:block;color:#9baab5;margin:15px 0 7px;">Sets</label>
+
+            <input id="setsInput" type="text" placeholder="e.g. 3" style="
+                width:100%;box-sizing:border-box;padding:12px;background:#101418;color:white;
+                border:1px solid #34424d;border-radius:8px;font-size:15px;
+            ">
+
+            <label id="repsLabel" style="display:block;color:#9baab5;margin:15px 0 7px;">Reps</label>
+
+            <input id="repsInput" type="text" placeholder="e.g. 10" style="
+                width:100%;box-sizing:border-box;padding:12px;background:#101418;color:white;
+                border:1px solid #34424d;border-radius:8px;font-size:15px;
+            ">
+
+            <label id="notesLabel" style="display:block;color:#9baab5;margin:15px 0 7px;">Notes</label>
+
+            <textarea id="notesInput" rows="4" placeholder="Write your notes..." style="
+                width:100%;box-sizing:border-box;padding:12px;background:#101418;color:white;
+                border:1px solid #34424d;border-radius:8px;font-size:15px;resize:vertical;font-family:Arial;
+            "></textarea>
+
+            <div style="display:flex;gap:10px;margin-top:20px;">
+
+                <button id="saveButton" onclick="saveEdit()" style="
+                    flex:1;padding:12px;background:#00e5ff;color:#101418;border:none;
+                    border-radius:8px;font-weight:bold;cursor:pointer;
+                ">Save</button>
+
+                <button id="cancelButton" onclick="closeEdit()" style="
+                    flex:1;padding:12px;background:#34424d;color:white;border:none;
+                    border-radius:8px;cursor:pointer;
+                ">Cancel</button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Remove Modal -->
+    <div id="removeModal" style="
+        display:none;
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.8);
+        z-index:1100;
+        padding:20px;
+        box-sizing:border-box;
+        align-items:center;
+        justify-content:center;
+    ">
+
+        <div style="
+            background:#1b242d;border:1px solid #34424d;border-radius:15px;
+            padding:25px;width:100%;max-width:350px;text-align:center;
+        ">
+
+            <h3 id="removeTitle" style="color:#00e5ff;">Remove Exercise?</h3>
+
+            <p id="removeText" style="color:#9baab5;font-size:14px;line-height:1.6;">
+                Are you sure you want to remove this exercise?
+            </p>
+
+            <div style="display:flex;gap:10px;margin-top:20px;">
+
+                <button id="confirmRemoveButton" onclick="confirmRemove()" style="
+                    flex:1;padding:12px;background:#e05252;color:white;border:none;
+                    border-radius:8px;cursor:pointer;
+                ">Remove</button>
+
+                <button id="cancelRemoveButton" onclick="closeRemove()" style="
+                    flex:1;padding:12px;background:#34424d;color:white;border:none;
+                    border-radius:8px;cursor:pointer;
+                ">Cancel</button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        const translations = {
+
+            en: {
+                menuButton:"☰ Pages",
+                languageButton:"🇸🇦 العربية",
+
+                menu:{
+                    home:"Home",
+                    skateHome:"Skate - Home",
+                    mySkills:"Skate - My Skills",
+                    challenges:"Skate - Challenges",
+                    sessions:"Skate - Sessions",
+                    speed:"Skate - Speed",
+                    statistics:"Skate - Statistics",
+                    calisthenicsHome:"Calisthenics - Home",
+                    exerciseLibrary:"Calisthenics - Exercise Library",
+                    myExercises:"Calisthenics - My Exercises"
+                },
+
+                pageTitle:"My Exercises",
+                pageSubtitle:"Your personal exercise collection",
+                totalLabel:"Total Exercises",
+                completedLabel:"Completed",
+                libraryButton:"+ Explore Exercise Library",
+                emptyTitle:"No exercises yet",
+                emptyText:"Visit the Exercise Library and add exercises to your collection.",
+                edit:"Edit Exercise",
+                remove:"Remove",
+                progress:"Progress (%)",
+                sets:"Sets",
+                reps:"Reps",
+                notes:"Notes",
+                save:"Save",
+                cancel:"Cancel",
+                removeTitle:"Remove Exercise?",
+                removeText:"Are you sure you want to remove this exercise?",
+                invalidProgress:"Progress must be between 0 and 100.",
+                noLevel:"Level not specified",
+                noCategory:"Category not specified",
+                noNotes:"No notes added.",
+                progressPlaceholder:"0 - 100",
+                setsPlaceholder:"e.g. 3",
+                repsPlaceholder:"e.g. 10",
+                notesPlaceholder:"Write your notes..."
+            },
+
+            ar: {
+                menuButton:"☰ الصفحات",
+                languageButton:"🇬🇧 English",
+
+                menu:{
+                    home:"الرئيسية",
+                    skateHome:"السكيت - الرئيسية",
+                    mySkills:"السكيت - مهاراتي",
+                    challenges:"السكيت - التحديات",
+                    sessions:"السكيت - الجلسات",
+                    speed:"السكيت - السرعة",
+                    statistics:"السكيت - الإحصائيات",
+                    calisthenicsHome:"الكاليستانيكس - الرئيسية",
+                    exerciseLibrary:"الكاليستانيكس - مكتبة التمارين",
+                    myExercises:"الكاليستانيكس - تماريني"
+                },
+
+                pageTitle:"تماريني",
+                pageSubtitle:"مجموعة التمارين الخاصة بك",
+                totalLabel:"إجمالي التمارين",
+                completedLabel:"المكتملة",
+                libraryButton:"+ استكشف مكتبة التمارين",
+                emptyTitle:"لا توجد تمارين حتى الآن",
+                emptyText:"اذهب إلى مكتبة التمارين وأضف التمارين إلى مجموعتك.",
+                edit:"تعديل التمرين",
+                remove:"حذف",
+                progress:"نسبة التقدم (%)",
+                sets:"المجموعات",
+                reps:"التكرارات",
+                notes:"ملاحظات",
+                save:"حفظ",
+                cancel:"إلغاء",
+                removeTitle:"حذف التمرين؟",
+                removeText:"هل أنت متأكد أنك تريد حذف هذا التمرين من مجموعتك؟",
+                invalidProgress:"يجب أن تكون نسبة التقدم بين 0 و100.",
+                noLevel:"المستوى غير محدد",
+                noCategory:"التصنيف غير محدد",
+                noNotes:"لا توجد ملاحظات.",
+                progressPlaceholder:"0 - 100",
+                setsPlaceholder:"مثلاً: 3",
+                repsPlaceholder:"مثلاً: 10",
+                notesPlaceholder:"اكتب ملاحظاتك هنا..."
+            }
+
+        };
+
+        let language = localStorage.getItem("skateLanguage") || "en";
+        let selectedExercises = [];
+        let editingIndex = null;
+        let removingIndex = null;
+
+        function t() {
+            return translations[language] || translations.en;
+        }
+
+        // LANGUAGE
+
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+
+        }
+
+        // MENU
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("pagesMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+
+        }
+
+        function updateMenuLanguage() {
+
+            const text = t();
+
+            document.getElementById("menuButton").textContent = text.menuButton;
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                link.textContent = text.menu[link.dataset.page] || link.textContent;
+
+                link.style.background = "";
+                link.style.color = "white";
+                link.style.fontWeight = "normal";
+
+            });
+
+            const active = document.querySelector('[data-page="myExercises"]');
+
+            if (active) {
+                active.style.background = "#293640";
+                active.style.color = "#00e5ff";
+                active.style.fontWeight = "bold";
+            }
+
+            document.getElementById("pagesMenu").style.direction =
+                language === "ar" ? "rtl" : "ltr";
+
+            document.getElementById("menuWrapper").style.textAlign =
+                language === "ar" ? "right" : "left";
+
+        }
+
+        // APPLY LANGUAGE
+
+        function applyLanguage() {
+
+            const text = t();
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+            document.getElementById("languageButton").textContent = text.languageButton;
+
+            document.getElementById("pageTitle").textContent = text.pageTitle;
+            document.getElementById("pageSubtitle").textContent = text.pageSubtitle;
+            document.getElementById("totalLabel").textContent = text.totalLabel;
+            document.getElementById("completedLabel").textContent = text.completedLabel;
+            document.getElementById("libraryButton").textContent = text.libraryButton;
+
+            document.getElementById("emptyTitle").textContent = text.emptyTitle;
+            document.getElementById("emptyText").textContent = text.emptyText;
+
+            document.getElementById("editTitle").textContent = text.edit;
+            document.getElementById("progressLabel").textContent = text.progress;
+            document.getElementById("setsLabel").textContent = text.sets;
+            document.getElementById("repsLabel").textContent = text.reps;
+            document.getElementById("notesLabel").textContent = text.notes;
+
+            document.getElementById("progressInput").placeholder = text.progressPlaceholder;
+            document.getElementById("setsInput").placeholder = text.setsPlaceholder;
+            document.getElementById("repsInput").placeholder = text.repsPlaceholder;
+            document.getElementById("notesInput").placeholder = text.notesPlaceholder;
+
+            document.getElementById("saveButton").textContent = text.save;
+            document.getElementById("cancelButton").textContent = text.cancel;
+
+            document.getElementById("removeTitle").textContent = text.removeTitle;
+            document.getElementById("removeText").textContent = text.removeText;
+            document.getElementById("confirmRemoveButton").textContent = text.remove;
+            document.getElementById("cancelRemoveButton").textContent = text.cancel;
+
+            updateMenuLanguage();
+            renderExercises();
+
+        }
+
+        // DATA
+
+        function loadData() {
+
+            try {
+
+                const data = JSON.parse(
+                    localStorage.getItem("motivaCalisthenicsExercises") || "[]"
+                );
+
+                selectedExercises = Array.isArray(data) ? data : [];
+
+            } catch (error) {
+
+                selectedExercises = [];
+
+            }
+
+        }
+
+        function saveData() {
+
+            localStorage.setItem(
+                "motivaCalisthenicsExercises",
+                JSON.stringify(selectedExercises)
+            );
+
+        }
+
+        // RENDER EXERCISES
+
+        function renderExercises() {
+
+            const text = t();
+
+            const list = document.getElementById("exerciseList");
+            const empty = document.getElementById("emptyState");
+
+            list.innerHTML = "";
+
+            document.getElementById("totalExercises").textContent =
+                selectedExercises.length;
+
+            const completed = selectedExercises.filter(exercise =>
+                Number(exercise.progress) >= 100
+            ).length;
+
+            document.getElementById("completedExercises").textContent = completed;
+
+            if (selectedExercises.length === 0) {
+                empty.style.display = "block";
+                return;
+            }
+
+            empty.style.display = "none";
+
+            selectedExercises.forEach((exercise, index) => {
+
+                const name = exercise.name || "Exercise";
+                const level = exercise.level || text.noLevel;
+                const category = exercise.category || text.noCategory;
+
+                const progress = Math.min(
+                    100,
+                    Math.max(0, Number(exercise.progress) || 0)
+                );
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    background:#1b242d;
+                    border:1px solid #34424d;
+                    border-radius:12px;
+                    padding:18px;
+                    margin-bottom:15px;
+                `;
+
+                const title = document.createElement("h3");
+                title.textContent = name;
+
+                title.style.cssText = `
+                    color:#00e5ff;
+                    font-size:19px;
+                    margin:0 0 12px;
+                `;
+
+                const details = document.createElement("div");
+
+                details.style.cssText = `
+                    display:flex;
+                    flex-wrap:wrap;
+                    gap:8px;
+                    margin-bottom:15px;
+                `;
+
+                [level, category].forEach(value => {
+
+                    const tag = document.createElement("span");
+
+                    tag.textContent = value;
+
+                    tag.style.cssText = `
+                        background:#293640;
+                        color:#9baab5;
+                        padding:6px 10px;
+                        border-radius:6px;
+                        font-size:12px;
+                    `;
+
+                    details.appendChild(tag);
+
+                });
+
+                const progressInfo = document.createElement("div");
+
+                progressInfo.style.cssText = `
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-bottom:8px;
+                    font-size:13px;
+                    color:#9baab5;
+                `;
+
+                const progressName = document.createElement("span");
+                progressName.textContent = text.progress;
+
+                const progressValue = document.createElement("strong");
+                progressValue.textContent = progress + "%";
+                progressValue.style.color = "#00e5ff";
+
+                progressInfo.append(progressName, progressValue);
+
+                const progressBar = document.createElement("div");
+
+                progressBar.style.cssText = `
+                    width:100%;
+                    height:8px;
+                    background:#101418;
+                    border-radius:20px;
+                    overflow:hidden;
+                    margin-bottom:16px;
+                `;
+
+                const progressFill = document.createElement("div");
+
+                progressFill.style.cssText = `
+                    width:${progress}%;
+                    height:100%;
+                    background:#00e5ff;
+                    border-radius:20px;
+                `;
+
+                progressBar.appendChild(progressFill);
+
+                const info = document.createElement("div");
+
+                info.style.cssText = `
+                    color:#9baab5;
+                    font-size:13px;
+                    line-height:1.8;
+                    margin-bottom:15px;
+                `;
+
+                const sets = document.createElement("div");
+                sets.textContent = text.sets + ": " + (exercise.sets || "-");
+
+                const reps = document.createElement("div");
+                reps.textContent = text.reps + ": " + (exercise.reps || "-");
+
+                const notes = document.createElement("div");
+                notes.textContent = text.notes + ": " + (exercise.notes || text.noNotes);
+
+                notes.style.cssText = `
+                    overflow-wrap:anywhere;
+                    white-space:pre-wrap;
+                `;
+
+                info.append(sets, reps, notes);
+
+                const buttons = document.createElement("div");
+
+                buttons.style.cssText = `
+                    display:flex;
+                    gap:10px;
+                `;
+
+                const editButton = document.createElement("button");
+
+                editButton.textContent = text.edit;
+                editButton.onclick = () => openEdit(index);
+
+                editButton.style.cssText = `
+                    flex:1;
+                    padding:11px;
+                    background:#00e5ff;
+                    color:#101418;
+                    border:none;
+                    border-radius:8px;
+                    font-weight:bold;
+                    cursor:pointer;
+                `;
+
+                const removeButton = document.createElement("button");
+
+                removeButton.textContent = text.remove;
+                removeButton.onclick = () => openRemove(index);
+
+                removeButton.style.cssText = `
+                    flex:1;
+                    padding:11px;
+                    background:#34424d;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    cursor:pointer;
+                `;
+
+                buttons.append(editButton, removeButton);
+
+                card.append(
+                    title,
+                    details,
+                    progressInfo,
+                    progressBar,
+                    info,
+                    buttons
+                );
+
+                list.appendChild(card);
+
+            });
+
+        }
+
+        // EDIT
+
+        function openEdit(index) {
+
+            editingIndex = index;
+
+            const exercise = selectedExercises[index];
+
+            document.getElementById("progressInput").value =
+                exercise.progress ?? 0;
+
+            document.getElementById("setsInput").value =
+                exercise.sets || "";
+
+            document.getElementById("repsInput").value =
+                exercise.reps || "";
+
+            document.getElementById("notesInput").value =
+                exercise.notes || "";
+
+            document.getElementById("editError").style.display = "none";
+
+            document.getElementById("editModal").style.display = "flex";
+
+        }
+
+        function closeEdit() {
+
+            document.getElementById("editModal").style.display = "none";
+
+            editingIndex = null;
+
+        }
+
+        function saveEdit() {
+
+            if (editingIndex === null) return;
+
+            const input = document.getElementById("progressInput");
+
+            const progress = Number(input.value);
+
+            if (
+                input.value.trim() === "" ||
+                !Number.isFinite(progress) ||
+                progress < 0 ||
+                progress > 100
+            ) {
+
+                const error = document.getElementById("editError");
+
+                error.textContent = t().invalidProgress;
+                error.style.display = "block";
+
+                return;
+
+            }
+
+            selectedExercises[editingIndex].progress = progress;
+
+            selectedExercises[editingIndex].sets =
+                document.getElementById("setsInput").value.trim();
+
+            selectedExercises[editingIndex].reps =
+                document.getElementById("repsInput").value.trim();
+
+            selectedExercises[editingIndex].notes =
+                document.getElementById("notesInput").value.trim();
+
+            saveData();
+
+            closeEdit();
+
+            renderExercises();
+
+        }
+
+        // REMOVE
+
+        function openRemove(index) {
+
+            removingIndex = index;
+
+            document.getElementById("removeModal").style.display = "flex";
+
+        }
+
+        function closeRemove() {
+
+            document.getElementById("removeModal").style.display = "none";
+
+            removingIndex = null;
+
+        }
+
+        function confirmRemove() {
+
+            if (removingIndex === null) return;
+
+            selectedExercises.splice(removingIndex, 1);
+
+            saveData();
+
+            closeRemove();
+
+            renderExercises();
+
+        }
+
+        // CLOSE MODALS BY TAPPING OUTSIDE
+
+        document.getElementById("editModal").addEventListener("click", function(event) {
+
+            if (event.target === this) closeEdit();
+
+        });
+
+        document.getElementById("removeModal").addEventListener("click", function(event) {
+
+            if (event.target === this) closeRemove();
+
+        });
+
+        // REFRESH DATA
+
+        window.addEventListener("focus", function() {
+
+            loadData();
+            renderExercises();
+
+        });
+
+        window.addEventListener("pageshow", function() {
+
+            loadData();
+            renderExercises();
+
+        });
+
+        // INITIAL LOAD
+
+        loadData();
+        applyLanguage();
+
+    </script>
+
+</body>
+</html>

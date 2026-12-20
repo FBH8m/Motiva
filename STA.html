@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - MOTIVA</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation Menu -->
+    <div id="navigationWrapper" style="display:flex; justify-content:flex-start; margin-bottom:20px; position:relative; z-index:100;">
+        <div id="navigationInner" style="display:flex; flex-direction:column; align-items:flex-start; width:100%;">
+
+            <button onclick="toggleMenu()" id="menuButton"
+                style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; border-radius:8px; font-size:15px; cursor:pointer;">
+                ☰ Pages
+            </button>
+
+            <div id="navigationMenu"
+                style="display:none; width:250px; max-width:calc(100vw - 60px); box-sizing:border-box; background:#1b242d; border:1px solid #394650; border-radius:16px; margin-top:8px; padding:8px; overflow:hidden;">
+
+                <a href="index.html" class="navLink" data-page="home"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Home</a>
+
+                <a href="ST.html" class="navLink" data-page="skateHome"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Home</a>
+
+                <a href="MT.html" class="navLink" data-page="skills"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - My Skills</a>
+
+                <a href="C.html" class="navLink" data-page="challenges"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Challenges</a>
+
+                <a href="SE.html" class="navLink" data-page="sessions"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Sessions</a>
+
+                <a href="SP.html" class="navLink" data-page="speed"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Skate - Speed</a>
+
+                <a href="STA.html" class="navLink" data-page="statistics"
+                    style="display:block; color:#00e5ff; background:#293640; text-decoration:none; padding:12px; border-radius:7px; font-size:15px; font-weight:bold;">Skate - Statistics</a>
+
+                <a href="CA.html" class="navLink" data-page="calisthenics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Calisthenics - Home</a>
+
+                <a href="E.html" class="navLink" data-page="exercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Calisthenics - Exercise Library</a>
+
+                <a href="ME.html" class="navLink" data-page="myExercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:7px; font-size:15px;">Calisthenics - My Exercises</a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+             🇸🇦العربية
+        </button>
+
+    </div>
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:30px;">
+        <h1 id="pageTitle" style="margin:0; color:#00e5ff;">📊 Statistics</h1>
+        <p id="pageSubtitle" style="color:#9baab5; margin-top:8px;">
+            Your skating progress at a glance.
+        </p>
+    </header>
+
+    <!-- Skills Statistics -->
+    <h2 id="skillsTitle" style="color:#00e5ff; margin-bottom:15px;">🛼 Skills</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:25px;">
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="totalSkillsLabel" style="color:#aab7c2; font-size:13px;">Total Skills</div>
+            <h2 id="totalSkills" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="masteredLabel" style="color:#aab7c2; font-size:13px;">Mastered Skills</div>
+            <h2 id="masteredSkills" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="averageProgressLabel" style="color:#aab7c2; font-size:13px;">Average Progress</div>
+            <h2 id="averageProgress" style="color:#00e5ff; margin:10px 0 0;">0%</h2>
+        </div>
+
+    </div>
+
+    <!-- Skills Progress -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:25px;">
+
+        <h2 id="progressTitle" style="color:#00e5ff; margin-top:0;">📈 Overall Progress</h2>
+
+        <div style="height:13px; background:#34424d; border-radius:10px; overflow:hidden;">
+            <div id="overallProgressBar"
+                style="width:0%; height:100%; background:#00e5ff; border-radius:10px; transition:width 0.3s;">
+            </div>
+        </div>
+
+        <p id="overallProgressText" style="text-align:center; color:#00e5ff; margin-bottom:0;">0%</p>
+
+    </div>
+
+    <!-- Levels -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:25px;">
+
+        <h2 id="levelsTitle" style="color:#00e5ff; margin-top:0;">🎯 Skills by Level</h2>
+
+        <div id="levelsContainer"></div>
+
+    </div>
+
+    <!-- Sessions Statistics -->
+    <h2 id="sessionsTitle" style="color:#00e5ff; margin-bottom:15px;">📅 Sessions</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:25px;">
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="totalSessionsLabel" style="color:#aab7c2; font-size:13px;">Total Sessions</div>
+            <h2 id="totalSessions" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="totalHoursLabel" style="color:#aab7c2; font-size:13px;">Total Hours</div>
+            <h2 id="totalHours" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="streakLabel" style="color:#aab7c2; font-size:13px;">Current Streak 🔥</div>
+            <h2 id="currentStreak" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Recent Sessions -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:25px;">
+
+        <h2 id="recentSessionsTitle" style="color:#00e5ff; margin-top:0;">🕒 Recent Sessions</h2>
+
+        <div id="recentSessions"></div>
+
+    </div>
+
+    <!-- Speed Statistics -->
+    <h2 id="speedTitle" style="color:#00e5ff; margin-bottom:15px;">⚡ Speed</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:25px;">
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="bestSpeedLabel" style="color:#aab7c2; font-size:13px;">Personal Best</div>
+            <h2 id="bestSpeed" style="color:#00e5ff; margin:10px 0 0;">0 km/h</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="averageSpeedLabel" style="color:#aab7c2; font-size:13px;">Average Speed</div>
+            <h2 id="averageSpeed" style="color:#00e5ff; margin:10px 0 0;">0 km/h</h2>
+        </div>
+
+        <div style="background:#1b242d; padding:17px; border-radius:12px; text-align:center;">
+            <div id="speedRecordsLabel" style="color:#aab7c2; font-size:13px;">Speed Records</div>
+            <h2 id="speedRecords" style="color:#00e5ff; margin:10px 0 0;">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Refresh -->
+    <button onclick="refreshStatistics()" id="refreshButton"
+        style="width:100%; background:#00e5ff; color:#101418; border:none; padding:13px; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer; margin-bottom:15px;">
+        ↻ Refresh Statistics
+    </button>
+
+    <p id="lastUpdated" style="text-align:center; color:#71808b; font-size:12px;"></p>
+
+    <script>
+
+        // Language
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        const translations = {
+            en: {
+                title: "📊 Statistics",
+                subtitle: "Your skating progress at a glance.",
+                skills: "🛼 Skills",
+                totalSkills: "Total Skills",
+                mastered: "Mastered Skills",
+                averageProgress: "Average Progress",
+                progress: "📈 Overall Progress",
+                levels: "🎯 Skills by Level",
+                beginner: "Beginner",
+                intermediate: "Intermediate",
+                advanced: "Advanced",
+                masteredLevel: "Mastered",
+                sessions: "📅 Sessions",
+                totalSessions: "Total Sessions",
+                totalHours: "Total Hours",
+                streak: "Current Streak 🔥",
+                recentSessions: "🕒 Recent Sessions",
+                noSessions: "No sessions recorded yet.",
+                duration: "Duration",
+                speed: "⚡ Speed",
+                bestSpeed: "Personal Best",
+                averageSpeed: "Average Speed",
+                speedRecords: "Speed Records",
+                refresh: "↻ Refresh Statistics",
+                updated: "Last updated",
+                days: "days",
+                minutes: "min",
+
+                menuButton: "☰ Pages",
+
+                menu: {
+                    home: "Home",
+                    skateHome: "Skate - Home",
+                    skills: "Skate - My Skills",
+                    challenges: "Skate - Challenges",
+                    sessions: "Skate - Sessions",
+                    speed: "Skate - Speed",
+                    statistics: "Skate - Statistics",
+                    calisthenics: "Calisthenics - Home",
+                    exercises: "Calisthenics - Exercise Library",
+                    myExercises: "Calisthenics - My Exercises"
+                }
+            },
+
+            ar: {
+                title: "📊 الإحصائيات",
+                subtitle: "تابع تطورك في السكيت من مكان واحد.",
+                skills: "🛼 المهارات",
+                totalSkills: "إجمالي المهارات",
+                mastered: "المهارات المتقنة",
+                averageProgress: "متوسط التقدم",
+                progress: "📈 التقدم العام",
+                levels: "🎯 المهارات حسب المستوى",
+                beginner: "مبتدئ",
+                intermediate: "متوسط",
+                advanced: "متقدم",
+                masteredLevel: "متقن",
+                sessions: "📅 الجلسات",
+                totalSessions: "إجمالي الجلسات",
+                totalHours: "إجمالي الساعات",
+                streak: "الستريك الحالي 🔥",
+                recentSessions: "🕒 آخر الجلسات",
+                noSessions: "لا توجد جلسات مسجلة حتى الآن.",
+                duration: "المدة",
+                speed: "⚡ السرعة",
+                bestSpeed: "أفضل سرعة",
+                averageSpeed: "متوسط السرعة",
+                speedRecords: "سجلات السرعة",
+                refresh: "↻ تحديث الإحصائيات",
+                updated: "آخر تحديث",
+                days: "أيام",
+                minutes: "دقيقة",
+
+                menuButton: "☰ الصفحات",
+
+                menu: {
+                    home: "الرئيسية",
+                    skateHome: "السكيت - الرئيسية",
+                    skills: "السكيت - مهاراتي",
+                    challenges: "السكيت - التحديات",
+                    sessions: "السكيت - الجلسات",
+                    speed: "السكيت - السرعة",
+                    statistics: "السكيت - الإحصائيات",
+                    calisthenics: "الكاليستانيكس - الرئيسية",
+                    exercises: "الكاليستانيكس - مكتبة التمارين",
+                    myExercises: "الكاليستانيكس - تماريني"
+                }
+            }
+        };
+
+        // Load Data
+        let tricks = [];
+        let sessions = [];
+        let speedRecords = [];
+
+        function loadData() {
+
+            try {
+                tricks = JSON.parse(localStorage.getItem("tricks")) || [];
+            } catch (error) {
+                tricks = [];
+            }
+
+            try {
+                sessions = JSON.parse(localStorage.getItem("skateSessions")) || [];
+            } catch (error) {
+                sessions = [];
+            }
+
+            try {
+                speedRecords = JSON.parse(localStorage.getItem("skateSpeedRecords")) || [];
+            } catch (error) {
+                speedRecords = [];
+            }
+        }
+
+        // Navigation
+        function toggleMenu() {
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+        }
+
+        function updateMenuLanguage() {
+
+            const t = translations[language];
+
+            document.getElementById("navigationWrapper").style.justifyContent = "flex-start";
+
+            document.getElementById("navigationInner").style.alignItems = "flex-start";
+
+            document.getElementById("menuButton").textContent = t.menuButton;
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.direction = "ltr";
+            menu.style.textAlign = "left";
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                const page = link.dataset.page;
+
+                link.textContent = t.menu[page];
+                link.style.textAlign = "left";
+
+                if (page === "statistics") {
+                    link.style.color = "#00e5ff";
+                    link.style.background = "#293640";
+                    link.style.fontWeight = "bold";
+                } else {
+                    link.style.color = "white";
+                    link.style.background = "transparent";
+                    link.style.fontWeight = "normal";
+                }
+
+            });
+        }
+
+        document.addEventListener("click", function(event) {
+
+            const menu = document.getElementById("navigationMenu");
+            const button = document.getElementById("menuButton");
+
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.style.display = "none";
+            }
+
+        });
+
+        // Apply Language
+        function applyLanguage() {
+
+            const t = translations[language];
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+            document.getElementById("languageButton").textContent =
+                language === "en" ? "🇸🇦العربية" : "English";
+
+            document.getElementById("pageTitle").textContent = t.title;
+            document.getElementById("pageSubtitle").textContent = t.subtitle;
+
+            document.getElementById("skillsTitle").textContent = t.skills;
+            document.getElementById("totalSkillsLabel").textContent = t.totalSkills;
+            document.getElementById("masteredLabel").textContent = t.mastered;
+            document.getElementById("averageProgressLabel").textContent = t.averageProgress;
+
+            document.getElementById("progressTitle").textContent = t.progress;
+            document.getElementById("levelsTitle").textContent = t.levels;
+
+            document.getElementById("sessionsTitle").textContent = t.sessions;
+            document.getElementById("totalSessionsLabel").textContent = t.totalSessions;
+            document.getElementById("totalHoursLabel").textContent = t.totalHours;
+            document.getElementById("streakLabel").textContent = t.streak;
+
+            document.getElementById("recentSessionsTitle").textContent = t.recentSessions;
+
+            document.getElementById("speedTitle").textContent = t.speed;
+            document.getElementById("bestSpeedLabel").textContent = t.bestSpeed;
+            document.getElementById("averageSpeedLabel").textContent = t.averageSpeed;
+            document.getElementById("speedRecordsLabel").textContent = t.speedRecords;
+
+            document.getElementById("refreshButton").textContent = t.refresh;
+
+            updateMenuLanguage();
+            renderAll();
+        }
+
+        // Toggle Language
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+        }
+
+        // Get Skill Progress
+        function getProgress(trick) {
+
+            if (trick.progress === undefined || trick.progress === null) {
+                return trick.level === "Mastered" ? 100 : 0;
+            }
+
+            return Math.max(0, Math.min(100, Number(trick.progress) || 0));
+        }
+
+        // Skills Statistics
+        function updateSkillsStatistics() {
+
+            const total = tricks.length;
+
+            const mastered = tricks.filter(trick =>
+                trick.level === "Mastered" || getProgress(trick) === 100
+            ).length;
+
+            const average = total
+                ? tricks.reduce((sum, trick) => sum + getProgress(trick), 0) / total
+                : 0;
+
+            document.getElementById("totalSkills").textContent = total;
+            document.getElementById("masteredSkills").textContent = mastered;
+            document.getElementById("averageProgress").textContent =
+                Math.round(average) + "%";
+
+            document.getElementById("overallProgressBar").style.width =
+                average + "%";
+
+            document.getElementById("overallProgressText").textContent =
+                Math.round(average) + "%";
+        }
+
+        // Skills by Level
+        function renderLevels() {
+
+            const container = document.getElementById("levelsContainer");
+            const t = translations[language];
+
+            container.innerHTML = "";
+
+            const levels = [
+                { key: "Beginner", label: t.beginner },
+                { key: "Intermediate", label: t.intermediate },
+                { key: "Advanced", label: t.advanced },
+                { key: "Mastered", label: t.masteredLevel }
+            ];
+
+            levels.forEach(level => {
+
+                const count = tricks.filter(trick =>
+                    trick.level === level.key
+                ).length;
+
+                const percentage = tricks.length
+                    ? (count / tricks.length) * 100
+                    : 0;
+
+                const row = document.createElement("div");
+
+                row.style.marginBottom = "17px";
+
+                const info = document.createElement("div");
+
+                info.style.cssText = `
+                    display:flex;
+                    justify-content:space-between;
+                    margin-bottom:7px;
+                    font-size:14px;
+                `;
+
+                const label = document.createElement("span");
+                label.textContent = level.label;
+
+                const number = document.createElement("span");
+                number.textContent = count;
+                number.style.color = "#00e5ff";
+
+                info.appendChild(label);
+                info.appendChild(number);
+
+                const background = document.createElement("div");
+
+                background.style.cssText = `
+                    height:9px;
+                    background:#34424d;
+                    border-radius:10px;
+                    overflow:hidden;
+                `;
+
+                const bar = document.createElement("div");
+
+                bar.style.cssText = `
+                    width:${percentage}%;
+                    height:100%;
+                    background:#00e5ff;
+                    border-radius:10px;
+                `;
+
+                background.appendChild(bar);
+
+                row.appendChild(info);
+                row.appendChild(background);
+
+                container.appendChild(row);
+
+            });
+        }
+
+        // Local Date
+        function getLocalDate() {
+
+            const now = new Date();
+
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        // Calculate Streak
+        function calculateStreak() {
+
+            const uniqueDates = [...new Set(
+                sessions
+                    .map(session => session.date)
+                    .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
+            )].sort().reverse();
+
+            if (uniqueDates.length === 0) return 0;
+
+            const today = new Date(getLocalDate() + "T00:00:00");
+            const latest = new Date(uniqueDates[0] + "T00:00:00");
+
+            const difference = Math.round(
+                (today - latest) / 86400000
+            );
+
+            if (difference > 1) return 0;
+
+            let streak = 1;
+
+            for (let i = 1; i < uniqueDates.length; i++) {
+
+                const current = new Date(uniqueDates[i - 1] + "T00:00:00");
+                const previous = new Date(uniqueDates[i] + "T00:00:00");
+
+                const days = Math.round(
+                    (current - previous) / 86400000
+                );
+
+                if (days === 1) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+
+            return streak;
+        }
+
+        // Session Statistics
+        function updateSessionStatistics() {
+
+            const total = sessions.length;
+
+            const totalMinutes = sessions.reduce((sum, session) => {
+                return sum + (Number(session.duration) || 0);
+            }, 0);
+
+            const hours = totalMinutes / 60;
+
+            document.getElementById("totalSessions").textContent = total;
+
+            document.getElementById("totalHours").textContent =
+                hours.toFixed(1);
+
+            document.getElementById("currentStreak").textContent =
+                calculateStreak() + " " + translations[language].days;
+        }
+
+        // Format Date
+        function formatDate(dateString) {
+
+            if (!dateString) return "";
+
+            const parts = dateString.split("-");
+
+            if (parts.length !== 3) return dateString;
+
+            if (language === "ar") {
+                return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+
+            return `${parts[1]}/${parts[2]}/${parts[0]}`;
+        }
+
+        // Recent Sessions
+        function renderRecentSessions() {
+
+            const container = document.getElementById("recentSessions");
+            const t = translations[language];
+
+            container.innerHTML = "";
+
+            if (sessions.length === 0) {
+
+                const empty = document.createElement("p");
+
+                empty.textContent = t.noSessions;
+                empty.style.color = "#9baab5";
+                empty.style.textAlign = "center";
+
+                container.appendChild(empty);
+                return;
+            }
+
+            const recent = [...sessions]
+                .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+                .slice(0, 5);
+
+            recent.forEach(session => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    background:#101418;
+                    padding:13px;
+                    border-radius:9px;
+                    margin-bottom:10px;
+                    border:1px solid #34424d;
+                `;
+
+                const date = document.createElement("strong");
+
+                date.textContent = formatDate(session.date);
+                date.style.color = "#00e5ff";
+
+                const duration = document.createElement("p");
+
+                duration.textContent =
+                    t.duration + ": " + (Number(session.duration) || 0) + " " + t.minutes;
+
+                duration.style.cssText = `
+                    color:#aab7c2;
+                    font-size:13px;
+                    margin:8px 0 0;
+                `;
+
+                card.appendChild(date);
+                card.appendChild(duration);
+
+                if (session.location) {
+
+                    const location = document.createElement("p");
+
+                    location.textContent = "📍 " + session.location;
+
+                    location.style.cssText = `
+                        color:#aab7c2;
+                        font-size:13px;
+                        margin:7px 0 0;
+                    `;
+
+                    card.appendChild(location);
+                }
+
+                container.appendChild(card);
+
+            });
+        }
+
+        // Speed Statistics
+        function updateSpeedStatistics() {
+
+            const total = speedRecords.length;
+
+            const speeds = speedRecords
+                .map(record => Number(record.speed))
+                .filter(speed => Number.isFinite(speed) && speed > 0);
+
+            const best = speeds.length ? Math.max(...speeds) : 0;
+
+            const average = speeds.length
+                ? speeds.reduce((sum, speed) => sum + speed, 0) / speeds.length
+                : 0;
+
+            document.getElementById("bestSpeed").textContent =
+                best.toFixed(1) + " km/h";
+
+            document.getElementById("averageSpeed").textContent =
+                average.toFixed(1) + " km/h";
+
+            document.getElementById("speedRecords").textContent = total;
+        }
+
+        // Render All
+        function renderAll() {
+
+            loadData();
+
+            updateSkillsStatistics();
+            renderLevels();
+
+            updateSessionStatistics();
+            renderRecentSessions();
+
+            updateSpeedStatistics();
+
+            document.getElementById("lastUpdated").textContent =
+                translations[language].updated + ": " +
+                new Date().toLocaleTimeString(
+                    language === "ar" ? "ar-SA" : "en-US",
+                    { hour: "2-digit", minute: "2-digit" }
+                );
+        }
+
+        // Refresh
+        function refreshStatistics() {
+
+            loadData();
+            renderAll();
+        }
+
+        // Initial Load
+        loadData();
+        applyLanguage();
+
+    </script>
+
+</body>
+</html>

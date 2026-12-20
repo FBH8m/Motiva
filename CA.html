@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTIVA - Calisthenics</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation Menu -->
+    <div id="menuWrapper" style="text-align:left; margin-bottom:20px;">
+
+        <button onclick="toggleMenu()" id="menuButton"
+            style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; font-size:15px; font-weight:normal; border-radius:8px; cursor:pointer;">
+            ☰ Pages
+        </button>
+
+        <div id="navigationMenu"
+            style="display:none; width:100%; box-sizing:border-box; background:#1b242d; border:1px solid #34424d; border-radius:10px; margin-top:8px; padding:0; direction:ltr; text-align:left;">
+
+            <a href="index.html" class="navLink" data-page="home"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Home
+            </a>
+
+            <a href="ST.html" class="navLink" data-page="skateHome"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Skate - Home
+            </a>
+
+            <a href="MT.html" class="navLink" data-page="skills"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Skate - My Skills
+            </a>
+
+            <a href="C.html" class="navLink" data-page="challenges"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Skate - Challenges
+            </a>
+
+            <a href="SE.html" class="navLink" data-page="sessions"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Skate - Sessions
+            </a>
+
+            <a href="SP.html" class="navLink" data-page="speed"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Skate - Speed
+            </a>
+
+            <a href="STA.html" class="navLink" data-page="statistics"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Skate - Statistics
+            </a>
+
+            <a href="CA.html" class="navLink" data-page="calisthenics"
+                style="display:block; padding:12px; color:#00e5ff; background:#293640; font-weight:bold; text-decoration:none; font-size:15px; text-align:left;">
+                Calisthenics - Home
+            </a>
+
+            <a href="E.html" class="navLink" data-page="exercises"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Calisthenics - Exercise Library
+            </a>
+
+            <a href="ME.html" class="navLink" data-page="myExercises"
+                style="display:block; padding:12px; color:white; text-decoration:none; font-size:15px; text-align:left;">
+                Calisthenics - My Exercises
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦 العربية
+        </button>
+
+    </div>
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:30px;">
+
+        <h1 style="color:#00e5ff; font-size:32px; margin-bottom:10px;">
+            CALISTHENICS
+        </h1>
+
+        <p id="subtitle" style="color:#aab4bd; font-size:14px;">
+            Build your strength. Master your skills.
+        </p>
+
+    </header>
+
+    <!-- Welcome Card -->
+    <div style="background:#1b242d; padding:20px; border-radius:12px; margin-bottom:25px;">
+
+        <h2 id="welcomeTitle" style="color:#00e5ff; margin-top:0;">
+            Welcome to Calisthenics
+        </h2>
+
+        <p id="welcomeText" style="color:#c5cdd3; line-height:1.7; margin-bottom:0;">
+            Explore exercises, track your progress, and work towards mastering new skills.
+        </p>
+
+    </div>
+
+    <!-- Exercise Library -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:15px;">
+
+        <h2 style="color:#00e5ff; margin-top:0;">📚</h2>
+
+        <h2 id="libraryTitle" style="margin-top:5px;">
+            Exercise Library
+        </h2>
+
+        <p id="libraryDescription" style="color:#aab4bd; line-height:1.6;">
+            Explore a large collection of exercises from beginner to expert.
+        </p>
+
+        <a href="E.html"
+            id="libraryButton"
+            style="display:block; text-align:center; background:#00e5ff; color:#101418; padding:12px; border-radius:8px; text-decoration:none; font-weight:bold; margin-top:15px;">
+            Explore Exercises
+        </a>
+
+    </div>
+
+    <!-- My Exercises -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:15px;">
+
+        <h2 style="color:#00e5ff; margin-top:0;">🏋️</h2>
+
+        <h2 id="myExercisesTitle" style="margin-top:5px;">
+            My Exercises
+        </h2>
+
+        <p id="myExercisesDescription" style="color:#aab4bd; line-height:1.6;">
+            View the exercises you have selected and track your progress.
+        </p>
+
+        <a href="ME.html"
+            id="myExercisesButton"
+            style="display:block; width:100%; box-sizing:border-box; text-align:center; background:#00e5ff; color:#101418; padding:12px; border:none; border-radius:8px; font-weight:bold; text-decoration:none; cursor:pointer; margin-top:15px;">
+            My Exercises
+        </a>
+
+    </div>
+
+    <!-- Goals -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:15px;">
+
+        <h2 style="color:#00e5ff; margin-top:0;">🎯</h2>
+
+        <h2 id="goalsTitle" style="margin-top:5px;">
+            Goals
+        </h2>
+
+        <p id="goalsDescription" style="color:#aab4bd; line-height:1.6;">
+            Set your goals and keep track of what you want to achieve.
+        </p>
+
+        <p id="comingSoon1" style="color:#00e5ff; font-size:13px; margin-bottom:0;">
+            Coming Soon
+        </p>
+
+    </div>
+
+    <!-- Workout Sessions -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:15px;">
+
+        <h2 style="color:#00e5ff; margin-top:0;">📅</h2>
+
+        <h2 id="sessionsTitle" style="margin-top:5px;">
+            Workout Sessions
+        </h2>
+
+        <p id="sessionsDescription" style="color:#aab4bd; line-height:1.6;">
+            Record your workouts, duration, and training notes.
+        </p>
+
+        <p id="comingSoon2" style="color:#00e5ff; font-size:13px; margin-bottom:0;">
+            Coming Soon
+        </p>
+
+    </div>
+
+    <!-- Challenges -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:15px;">
+
+        <h2 style="color:#00e5ff; margin-top:0;">🏆</h2>
+
+        <h2 id="challengesTitle" style="margin-top:5px;">
+            Challenges
+        </h2>
+
+        <p id="challengesDescription" style="color:#aab4bd; line-height:1.6;">
+            Take on challenges and unlock achievements.
+        </p>
+
+        <p id="comingSoon3" style="color:#00e5ff; font-size:13px; margin-bottom:0;">
+            Coming Soon
+        </p>
+
+    </div>
+
+    <!-- Statistics -->
+    <div style="background:#1b242d; padding:18px; border-radius:12px; margin-bottom:25px;">
+
+        <h2 style="color:#00e5ff; margin-top:0;">📊</h2>
+
+        <h2 id="statisticsTitle" style="margin-top:5px;">
+            Statistics
+        </h2>
+
+        <p id="statisticsDescription" style="color:#aab4bd; line-height:1.6;">
+            See your training statistics and overall progress.
+        </p>
+
+        <p id="comingSoon4" style="color:#00e5ff; font-size:13px; margin-bottom:0;">
+            Coming Soon
+        </p>
+
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align:center; color:#687680; font-size:12px; padding:15px 0;">
+        MOTIVA © 2026
+    </footer>
+
+    <script>
+
+        // Language
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        // Navigation
+        function toggleMenu() {
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+
+        }
+
+        // Navigation Translations
+        function updateMenuLanguage() {
+
+            const wrapper = document.getElementById("menuWrapper");
+            const menu = document.getElementById("navigationMenu");
+            const button = document.getElementById("menuButton");
+
+            const menuTranslations = {
+
+                en: {
+                    menuButton: "☰ Pages",
+                    menu: {
+                        home: "Home",
+                        skateHome: "Skate - Home",
+                        skills: "Skate - My Skills",
+                        challenges: "Skate - Challenges",
+                        sessions: "Skate - Sessions",
+                        speed: "Skate - Speed",
+                        statistics: "Skate - Statistics",
+                        calisthenics: "Calisthenics - Home",
+                        exercises: "Calisthenics - Exercise Library",
+                        myExercises: "Calisthenics - My Exercises"
+                    }
+                },
+
+                ar: {
+                    menuButton: "☰ الصفحات",
+                    menu: {
+                        home: "الرئيسية",
+                        skateHome: "السكيت - الرئيسية",
+                        skills: "السكيت - مهاراتي",
+                        challenges: "السكيت - التحديات",
+                        sessions: "السكيت - الجلسات",
+                        speed: "السكيت - السرعة",
+                        statistics: "السكيت - الإحصائيات",
+                        calisthenics: "الكاليستانيكس - الرئيسية",
+                        exercises: "الكاليستانيكس - مكتبة التمارين",
+                        myExercises: "الكاليستانيكس - تماريني"
+                    }
+                }
+
+            };
+
+            const t = menuTranslations[language];
+
+            // Keep menu and button on the left in both languages
+            wrapper.style.textAlign = "left";
+            menu.style.direction = "ltr";
+            menu.style.textAlign = "left";
+
+            button.textContent = t.menuButton;
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                link.textContent = t.menu[link.dataset.page];
+
+                // Keep every link's text aligned to the left
+                link.style.textAlign = "left";
+
+                if (link.dataset.page === "calisthenics") {
+
+                    link.style.background = "#293640";
+                    link.style.color = "#00e5ff";
+                    link.style.fontWeight = "bold";
+
+                } else {
+
+                    link.style.background = "transparent";
+                    link.style.color = "white";
+                    link.style.fontWeight = "normal";
+
+                }
+
+            });
+
+        }
+
+        // Page Translations
+        const translations = {
+
+            en: {
+
+                subtitle: "Build your strength. Master your skills.",
+
+                welcomeTitle: "Welcome to Calisthenics",
+
+                welcomeText: "Explore exercises, track your progress, and work towards mastering new skills.",
+
+                libraryTitle: "Exercise Library",
+
+                libraryDescription: "Explore a large collection of exercises from beginner to expert.",
+
+                libraryButton: "Explore Exercises",
+
+                myExercisesTitle: "My Exercises",
+
+                myExercisesDescription: "View the exercises you have selected and track your progress.",
+
+                myExercisesButton: "My Exercises",
+
+                goalsTitle: "Goals",
+
+                goalsDescription: "Set your goals and keep track of what you want to achieve.",
+
+                sessionsTitle: "Workout Sessions",
+
+                sessionsDescription: "Record your workouts, duration, and training notes.",
+
+                challengesTitle: "Challenges",
+
+                challengesDescription: "Take on challenges and unlock achievements.",
+
+                statisticsTitle: "Statistics",
+
+                statisticsDescription: "See your training statistics and overall progress.",
+
+                comingSoon: "Coming Soon"
+
+            },
+
+            ar: {
+
+                subtitle: "طوّر قوتك. أتقن مهاراتك.",
+
+                welcomeTitle: "أهلاً بك في الكاليستانيكس",
+
+                welcomeText: "اكتشف التمارين، تابع تقدمك، واعمل على إتقان مهارات جديدة.",
+
+                libraryTitle: "مكتبة التمارين",
+
+                libraryDescription: "اكتشف مجموعة كبيرة من التمارين من مستوى المبتدئ إلى الخبير.",
+
+                libraryButton: "استكشف التمارين",
+
+                myExercisesTitle: "تماريني",
+
+                myExercisesDescription: "شاهد التمارين التي اخترتها وتابع مستوى تقدمك فيها.",
+
+                myExercisesButton: "تماريني",
+
+                goalsTitle: "الأهداف",
+
+                goalsDescription: "حدد أهدافك وتابع ما تريد تحقيقه.",
+
+                sessionsTitle: "جلسات التمرين",
+
+                sessionsDescription: "سجل تمارينك ومدتها وملاحظاتك التدريبية.",
+
+                challengesTitle: "التحديات",
+
+                challengesDescription: "شارك في التحديات وافتح الإنجازات.",
+
+                statisticsTitle: "الإحصائيات",
+
+                statisticsDescription: "شاهد إحصائيات تدريباتك وتقدمك بشكل عام.",
+
+                comingSoon: "قريباً"
+
+            }
+
+        };
+
+        // Apply Language
+        function applyLanguage() {
+
+            const t = translations[language];
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+            document.getElementById("languageButton").textContent =
+                language === "en" ? "🇸🇦العربية" : "English";
+
+            Object.keys(t).forEach(key => {
+
+                const element = document.getElementById(key);
+
+                if (element) {
+                    element.textContent = t[key];
+                }
+
+            });
+
+            document.getElementById("comingSoon1").textContent = t.comingSoon;
+            document.getElementById("comingSoon2").textContent = t.comingSoon;
+            document.getElementById("comingSoon3").textContent = t.comingSoon;
+            document.getElementById("comingSoon4").textContent = t.comingSoon;
+
+            updateMenuLanguage();
+
+        }
+
+        // Toggle Language
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+
+        }
+
+        // Close Menu When Clicking Outside
+        document.addEventListener("click", function(event) {
+
+            const menu = document.getElementById("navigationMenu");
+            const wrapper = document.getElementById("menuWrapper");
+
+            if (!wrapper.contains(event.target)) {
+                menu.style.display = "none";
+            }
+
+        });
+
+        // Initial Load
+        applyLanguage();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Cloudflare Web Analytics -->
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "cc0013962359406d9c49a3c31e167306"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills - MOTIVA</title>
+</head>
+
+<body style="background:#101418; color:white; font-family:Arial; padding:20px; margin:0;">
+
+    <!-- Navigation Menu -->
+    <div id="navigationWrapper" style="display:flex; justify-content:flex-end; margin-bottom:25px; position:relative; z-index:100;">
+
+        <div id="navigationInner" style="display:flex; flex-direction:column; align-items:flex-end; width:100%;">
+
+            <button onclick="toggleMenu()" id="menuButton"
+                style="background:#1b242d; color:#00e5ff; border:1px solid #00e5ff; padding:10px 15px; border-radius:10px; cursor:pointer; font-size:15px; font-weight:normal;">
+                ☰ Pages
+            </button>
+
+            <div id="navigationMenu"
+                style="display:none; width:100%; box-sizing:border-box; background:#1b242d; border:1px solid #34424d; border-radius:10px; padding:0; margin-top:8px;">
+
+                <a href="index.html" class="navLink" data-page="home"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Home" data-ar="الرئيسية">Home</span>
+                </a>
+
+                <a href="ST.html" class="navLink" data-page="skateHome"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Skate - Home" data-ar="السكيت - الرئيسية">Skate - Home</span>
+                </a>
+
+                <a href="MT.html" class="navLink" data-page="skills"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Skate - My Skills" data-ar="السكيت - مهاراتي">Skate - My Skills</span>
+                </a>
+
+                <a href="C.html" class="navLink" data-page="challenges"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Skate - Challenges" data-ar="السكيت - التحديات">Skate - Challenges</span>
+                </a>
+
+                <a href="SE.html" class="navLink" data-page="sessions"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Skate - Sessions" data-ar="السكيت - الجلسات">Skate - Sessions</span>
+                </a>
+
+                <a href="SP.html" class="navLink" data-page="speed"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Skate - Speed" data-ar="السكيت - السرعة">Skate - Speed</span>
+                </a>
+
+                <a href="STA.html" class="navLink" data-page="statistics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Skate - Statistics" data-ar="السكيت - الإحصائيات">Skate - Statistics</span>
+                </a>
+
+                <a href="CA.html" class="navLink" data-page="calisthenics"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Calisthenics - Home" data-ar="الكاليستانيكس - الرئيسية">Calisthenics - Home</span>
+                </a>
+
+                <a href="E.html" class="navLink" data-page="exercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Calisthenics - Exercise Library" data-ar="الكاليستانيكس - مكتبة التمارين">Calisthenics - Exercise Library</span>
+                </a>
+
+                <!-- NEW PAGE -->
+                <a href="ME.html" class="navLink" data-page="myExercises"
+                    style="display:block; color:white; text-decoration:none; padding:12px; border-radius:0; font-size:15px;">
+                    <span data-en="Calisthenics - My Exercises" data-ar="الكاليستانيكس - تماريني">Calisthenics - My Exercises</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Language Button -->
+    <div style="text-align:center; margin-bottom:30px;">
+
+        <button onclick="toggleLanguage()" id="languageButton"
+            style="background:#293640; color:#00e5ff; border:none; padding:13px 20px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer;">
+            🇸🇦 العربية
+        </button>
+
+    </div>
+
+
+    <!-- Header -->
+    <header style="text-align:center; margin-bottom:30px;">
+
+        <h1 id="pageTitle" style="color:#00e5ff; font-size:30px; margin-bottom:8px;">
+            MY SKILLS 🛼
+        </h1>
+
+        <p id="subtitle" style="color:#9baab5;">
+            Your skating skills and progress
+        </p>
+
+    </header>
+
+
+    <!-- Statistics -->
+    <section style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+
+        <div style="background:#1b242d; padding:20px; border-radius:18px; text-align:center;">
+
+            <p id="totalLabel" style="color:#9baab5; margin:0 0 10px;">
+                Total Skills
+            </p>
+
+            <h2 id="totalTricks" style="color:#00e5ff; font-size:30px; margin:0;">
+                0
+            </h2>
+
+        </div>
+
+        <div style="background:#1b242d; padding:20px; border-radius:18px; text-align:center;">
+
+            <p id="masteredLabel" style="color:#9baab5; margin:0 0 10px;">
+                Mastered
+            </p>
+
+            <h2 id="masteredTricks" style="color:#00e5ff; font-size:30px; margin:0;">
+                0
+            </h2>
+
+        </div>
+
+    </section>
+
+
+    <!-- Overall Progress -->
+    <section style="background:#1b242d; padding:20px; border-radius:20px; margin-bottom:25px;">
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+
+            <h2 id="overallTitle" style="margin:0; font-size:19px;">
+                Overall Progress
+            </h2>
+
+            <strong id="overallPercent" style="color:#00e5ff; font-size:20px;">
+                0%
+            </strong>
+
+        </div>
+
+        <div style="height:12px; background:#394650; border-radius:20px; overflow:hidden; margin-top:18px;">
+
+            <div id="overallBar" style="height:100%; width:0%; background:#00e5ff; border-radius:20px;"></div>
+
+        </div>
+
+        <p id="overallDescription" style="color:#9baab5; font-size:13px; margin-bottom:0;">
+            Your average progress across all skills.
+        </p>
+
+    </section>
+
+
+    <!-- Search and Filter -->
+    <section style="background:#1b242d; padding:20px; border-radius:20px; margin-bottom:25px;">
+
+        <h2 id="filterTitle" style="margin-top:0;">
+            🔍 Find a Skill
+        </h2>
+
+        <input id="searchInput" type="text" oninput="renderAll()"
+            placeholder="Search skills..."
+            style="width:100%; box-sizing:border-box; padding:15px; border-radius:10px; border:none; margin-bottom:15px; font-size:15px; background:#eee; color:#101418;">
+
+        <select id="levelFilter" onchange="renderAll()"
+            style="width:100%; padding:15px; border-radius:10px; border:none; font-size:15px; background:#eee; color:#101418;">
+
+            <option value="All">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Mastered">Mastered</option>
+
+        </select>
+
+    </section>
+
+
+    <!-- Skills List -->
+    <section style="background:#1b242d; padding:20px; border-radius:20px; margin-bottom:25px;">
+
+        <h2 id="skillsTitle" style="margin-top:0;">
+            🛼 My Skills
+        </h2>
+
+        <div id="skillsList"></div>
+
+        <p id="emptyMessage" style="display:none; color:#9baab5; text-align:center;">
+            No skills found.
+        </p>
+
+    </section>
+
+
+    <!-- Achievements -->
+    <section style="background:#1b242d; padding:20px; border-radius:20px;">
+
+        <h2 id="achievementsTitle" style="margin-top:0;">
+            🏆 Achievements
+        </h2>
+
+        <div id="achievementsList"></div>
+
+    </section>
+
+
+    <script>
+
+        // =====================================
+        // LANGUAGE
+        // =====================================
+
+        let language = localStorage.getItem("skateLanguage") || "en";
+
+        const translations = {
+
+            en: {
+                menu:"☰ Pages",
+                languageButton:"🇸🇦 العربية",
+                title:"MY SKILLS 🛼",
+                subtitle:"Your skating skills and progress",
+                total:"Total Skills",
+                mastered:"Mastered",
+                overall:"Overall Progress",
+                overallDescription:"Your average progress across all skills.",
+                find:"🔍 Find a Skill",
+                search:"Search skills...",
+                all:"All Levels",
+                skills:"🛼 My Skills",
+                empty:"No skills found.",
+                achievements:"🏆 Achievements",
+                beginner:"Beginner",
+                intermediate:"Intermediate",
+                advanced:"Advanced",
+                masteredLevel:"Mastered",
+                progress:"Progress",
+                first:"First Steps",
+                firstDesc:"Add your first skill.",
+                better:"Getting Better",
+                betterDesc:"Reach an average progress of 50%.",
+                master:"Skate Master",
+                masterDesc:"Master 5 skills.",
+                legend:"Legend",
+                legendDesc:"Master 10 skills.",
+                noSkills:"Add skills from the Home page to see them here."
+            },
+
+            ar: {
+                menu:"☰ الصفحات",
+                languageButton:"🇬🇧 English",
+                title:"مهاراتي 🛼",
+                subtitle:"مهاراتك وتقدمك في التزلج",
+                total:"إجمالي المهارات",
+                mastered:"المهارات المتقنة",
+                overall:"التقدم الإجمالي",
+                overallDescription:"متوسط تقدمك في جميع المهارات.",
+                find:"🔍 ابحث عن مهارة",
+                search:"ابحث عن مهارة...",
+                all:"كل المستويات",
+                skills:"🛼 مهاراتي",
+                empty:"لم يتم العثور على مهارات.",
+                achievements:"🏆 الإنجازات",
+                beginner:"مبتدئ",
+                intermediate:"متوسط",
+                advanced:"متقدم",
+                masteredLevel:"متقن",
+                progress:"التقدم",
+                first:"الخطوات الأولى",
+                firstDesc:"أضف أول مهارة لك.",
+                better:"في تطور مستمر",
+                betterDesc:"وصل إلى متوسط تقدم 50%.",
+                master:"محترف التزلج",
+                masterDesc:"أتقن 5 مهارات.",
+                legend:"أسطورة",
+                legendDesc:"أتقن 10 مهارات.",
+                noSkills:"أضف مهارات من الصفحة الرئيسية لتظهر هنا."
+            }
+
+        };
+
+
+        function t(key) {
+            return translations[language][key];
+        }
+
+
+        function toggleLanguage() {
+
+            language = language === "en" ? "ar" : "en";
+
+            localStorage.setItem("skateLanguage", language);
+
+            applyLanguage();
+            renderAll();
+
+        }
+
+
+        function applyLanguage() {
+
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+            const ids = {
+                pageTitle:"title",
+                subtitle:"subtitle",
+                totalLabel:"total",
+                masteredLabel:"mastered",
+                overallTitle:"overall",
+                overallDescription:"overallDescription",
+                filterTitle:"find",
+                skillsTitle:"skills",
+                emptyMessage:"empty",
+                achievementsTitle:"achievements"
+            };
+
+            for (let id in ids) {
+                document.getElementById(id).textContent = t(ids[id]);
+            }
+
+            document.getElementById("languageButton").textContent =
+                t("languageButton");
+
+            document.getElementById("searchInput").placeholder =
+                t("search");
+
+            updateMenuLanguage();
+            updateFilterOptions();
+
+        }
+
+
+        // =====================================
+        // NAVIGATION MENU
+        // =====================================
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("navigationMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+
+        }
+
+
+        function updateMenuLanguage() {
+
+            const isArabic = language === "ar";
+
+            document.getElementById("navigationWrapper").style.justifyContent =
+    "flex-start";
+
+document.getElementById("navigationInner").style.alignItems =
+    "flex-start";
+
+            document.getElementById("menuButton").textContent = t("menu");
+
+            document.querySelectorAll(".navLink span").forEach(span => {
+
+                span.textContent =
+                    span.dataset[isArabic ? "ar" : "en"];
+
+            });
+
+            document.getElementById("navigationMenu").style.direction =
+                isArabic ? "rtl" : "ltr";
+
+        }
+
+
+        function highlightCurrentPage() {
+
+            document.querySelectorAll(".navLink").forEach(link => {
+
+                if (link.dataset.page === "skills") {
+
+                    link.style.color = "#00e5ff";
+                    link.style.background = "#293640";
+                    link.style.fontWeight = "bold";
+
+                }
+
+            });
+
+        }
+
+
+        document.addEventListener("click", function(event) {
+
+            const menu = document.getElementById("navigationMenu");
+            const button = document.getElementById("menuButton");
+
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.style.display = "none";
+            }
+
+        });
+
+
+        // =====================================
+        // LOAD TRICKS
+        // =====================================
+
+        let tricks = [];
+
+        try {
+
+            const savedTricks = JSON.parse(localStorage.getItem("tricks"));
+
+            tricks = Array.isArray(savedTricks) ? savedTricks : [];
+
+        } catch (error) {
+
+            tricks = [];
+
+        }
+
+
+        function saveTricks() {
+            localStorage.setItem("tricks", JSON.stringify(tricks));
+        }
+
+
+        function getProgress(trick) {
+
+            if (trick.progress === undefined || trick.progress === null) {
+                return trick.level === "Mastered" ? 100 : 0;
+            }
+
+            return Math.max(0, Math.min(100, Number(trick.progress) || 0));
+
+        }
+
+
+        function getLevelName(level) {
+
+            const names = {
+                Beginner:"beginner",
+                Intermediate:"intermediate",
+                Advanced:"advanced",
+                Mastered:"masteredLevel"
+            };
+
+            return names[level] ? t(names[level]) : level;
+
+        }
+
+
+        // =====================================
+        // FILTER
+        // =====================================
+
+        function updateFilterOptions() {
+
+            const filter = document.getElementById("levelFilter");
+
+            const current = filter.value || "All";
+
+            const levels = [
+                ["All", "all"],
+                ["Beginner", "beginner"],
+                ["Intermediate", "intermediate"],
+                ["Advanced", "advanced"],
+                ["Mastered", "masteredLevel"]
+            ];
+
+            filter.innerHTML = "";
+
+            levels.forEach(item => {
+
+                const option = document.createElement("option");
+
+                option.value = item[0];
+                option.textContent = t(item[1]);
+
+                filter.appendChild(option);
+
+            });
+
+            filter.value = levels.some(item => item[0] === current)
+                ? current : "All";
+
+        }
+
+
+        // =====================================
+        // STATISTICS
+        // =====================================
+
+        function updateStatistics() {
+
+            const total = tricks.length;
+
+            const mastered = tricks.filter(trick =>
+                trick.level === "Mastered" || getProgress(trick) === 100
+            ).length;
+
+            const average = total === 0 ? 0 :
+                Math.round(
+                    tricks.reduce((sum, trick) => sum + getProgress(trick), 0) / total
+                );
+
+            document.getElementById("totalTricks").textContent = total;
+
+            document.getElementById("masteredTricks").textContent = mastered;
+
+            document.getElementById("overallPercent").textContent =
+                average + "%";
+
+            document.getElementById("overallBar").style.width =
+                average + "%";
+
+        }
+
+
+        // =====================================
+        // RENDER SKILLS
+        // =====================================
+
+        function renderSkills() {
+
+            const container = document.getElementById("skillsList");
+
+            const empty = document.getElementById("emptyMessage");
+
+            container.innerHTML = "";
+
+            const search = document.getElementById("searchInput").value.toLowerCase();
+
+            const filter = document.getElementById("levelFilter").value;
+
+            const filtered = tricks
+                .map((trick, index) => ({trick, index}))
+                .filter(item => {
+
+                    const matchesSearch =
+                        String(item.trick.name || "").toLowerCase().includes(search);
+
+                    const matchesLevel =
+                        filter === "All" || item.trick.level === filter;
+
+                    return matchesSearch && matchesLevel;
+
+                });
+
+
+            if (filtered.length === 0) {
+
+                empty.style.display = "block";
+
+                if (tricks.length === 0) {
+                    empty.textContent = t("noSkills");
+                } else {
+                    empty.textContent = t("empty");
+                }
+
+                return;
+
+            }
+
+
+            empty.style.display = "none";
+
+
+            filtered.forEach(item => {
+
+                const trick = item.trick;
+
+                const progress = getProgress(trick);
+
+                const card = document.createElement("div");
+
+                card.style.cssText =
+                    "background:#101418; padding:16px; border-radius:13px; margin-bottom:15px;";
+
+
+                const top = document.createElement("div");
+
+                top.style.cssText =
+                    "display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:15px;";
+
+
+                const name = document.createElement("strong");
+
+                name.textContent = trick.name || "";
+
+                name.style.fontSize = "17px";
+
+                if (trick.favorite) {
+                    name.textContent += " ⭐";
+                }
+
+
+                const level = document.createElement("span");
+
+                level.textContent = getLevelName(trick.level);
+
+                level.style.cssText =
+                    "color:#00e5ff; font-size:13px;";
+
+
+                top.appendChild(name);
+
+                top.appendChild(level);
+
+
+                const progressRow = document.createElement("div");
+
+                progressRow.style.cssText =
+                    "display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;";
+
+
+                const progressLabel = document.createElement("span");
+
+                progressLabel.textContent = t("progress");
+
+                progressLabel.style.color = "#9baab5";
+
+
+                const percentage = document.createElement("strong");
+
+                percentage.textContent = progress + "%";
+
+                percentage.style.color = "#00e5ff";
+
+
+                progressRow.appendChild(progressLabel);
+
+                progressRow.appendChild(percentage);
+
+
+                const bar = document.createElement("div");
+
+                bar.style.cssText =
+                    "height:9px; background:#394650; border-radius:20px; overflow:hidden; margin-bottom:15px;";
+
+
+                const fill = document.createElement("div");
+
+                fill.style.cssText =
+                    "height:100%; width:" + progress + "%; background:#00e5ff; border-radius:20px;";
+
+
+                bar.appendChild(fill);
+
+
+                const slider = document.createElement("input");
+
+                slider.type = "range";
+
+                slider.min = "0";
+
+                slider.max = "100";
+
+                slider.value = progress;
+
+                slider.style.cssText =
+                    "width:100%; accent-color:#00e5ff; cursor:pointer; margin-bottom:15px;";
+
+
+                slider.oninput = function() {
+
+                    const value = Number(slider.value);
+
+                    trick.progress = value;
+
+                    percentage.textContent = value + "%";
+
+                    fill.style.width = value + "%";
+
+                    if (value === 100) {
+
+                        trick.level = "Mastered";
+
+                    } else if (trick.level === "Mastered") {
+
+                        trick.level = "Advanced";
+
+                    }
+
+                    level.textContent = getLevelName(trick.level);
+
+                    saveTricks();
+
+                    updateStatistics();
+
+                    renderAchievements();
+
+                };
+
+
+                const button = document.createElement("button");
+
+                button.textContent = language === "ar"
+                    ? "إعادة ضبط التقدم"
+                    : "Reset Progress";
+
+                button.style.cssText =
+                    "width:100%; background:#293640; color:#00e5ff; border:1px solid #00e5ff; padding:11px; border-radius:9px; cursor:pointer;";
+
+
+                button.onclick = function() {
+
+                    trick.progress = 0;
+
+                    if (trick.level === "Mastered") {
+                        trick.level = "Advanced";
+                    }
+
+                    saveTricks();
+
+                    renderAll();
+
+                };
+
+
+                card.appendChild(top);
+
+                card.appendChild(progressRow);
+
+                card.appendChild(bar);
+
+                card.appendChild(slider);
+
+                card.appendChild(button);
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        // =====================================
+        // ACHIEVEMENTS
+        // =====================================
+
+        function renderAchievements() {
+
+            const container = document.getElementById("achievementsList");
+
+            container.innerHTML = "";
+
+
+            const total = tricks.length;
+
+            const mastered = tricks.filter(trick =>
+                trick.level === "Mastered" || getProgress(trick) === 100
+            ).length;
+
+
+            const average = total === 0 ? 0 :
+                tricks.reduce((sum, trick) => sum + getProgress(trick), 0) / total;
+
+
+            const achievements = [
+
+                {
+                    icon:"👣",
+                    name:"first",
+                    description:"firstDesc",
+                    unlocked:total >= 1
+                },
+
+                {
+                    icon:"📈",
+                    name:"better",
+                    description:"betterDesc",
+                    unlocked:average >= 50
+                },
+
+                {
+                    icon:"🏆",
+                    name:"master",
+                    description:"masterDesc",
+                    unlocked:mastered >= 5
+                },
+
+                {
+                    icon:"👑",
+                    name:"legend",
+                    description:"legendDesc",
+                    unlocked:mastered >= 10
+                }
+
+            ];
+
+
+            achievements.forEach(achievement => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText =
+                    "display:flex; align-items:center; gap:13px; background:#101418; padding:15px; border-radius:12px; margin-bottom:12px; opacity:" +
+                    (achievement.unlocked ? "1" : "0.55") + ";";
+
+
+                const icon = document.createElement("div");
+
+                icon.textContent = achievement.icon;
+
+                icon.style.fontSize = "28px";
+
+
+                const details = document.createElement("div");
+
+                details.style.flex = "1";
+
+
+                const name = document.createElement("strong");
+
+                name.textContent = t(achievement.name);
+
+                name.style.display = "block";
+
+
+                const description = document.createElement("p");
+
+                description.textContent = t(achievement.description);
+
+                description.style.cssText =
+                    "font-size:12px; color:#9baab5; margin:5px 0 0;";
+
+
+                details.appendChild(name);
+
+                details.appendChild(description);
+
+
+                const status = document.createElement("span");
+
+                status.textContent = achievement.unlocked ? "✓" : "🔒";
+
+                status.style.cssText =
+                    "color:" + (achievement.unlocked ? "#58df91" : "#9baab5") +
+                    "; font-size:18px; font-weight:bold;";
+
+
+                card.appendChild(icon);
+
+                card.appendChild(details);
+
+                card.appendChild(status);
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        // =====================================
+        // RENDER ALL
+        // =====================================
+
+        function renderAll() {
+
+            updateStatistics();
+
+            renderSkills();
+
+            renderAchievements();
+
+        }
+
+
+        // =====================================
+        // START
+        // =====================================
+
+        applyLanguage();
+
+        highlightCurrentPage();
+
+        renderAll();
+
+    </script>
+
+</body>
+</html>
