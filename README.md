@@ -1,2 +1,0 @@
-# Motiva
-Improve your lifestyle 
